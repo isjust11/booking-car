@@ -2,7 +2,7 @@
 
 Tài liệu này mô tả chi tiết cấu trúc 3 sheet (tab), kiểu dữ liệu, quy tắc xác thực (Data Validation), cơ chế xác minh đơn hàng bằng Số điện thoại (SĐT), và toàn bộ công thức tính Doanh thu – Chi phí – Lợi nhuận.
 
-> **Lưu ý:** Khi dán mã nguồn `apps-script/Code.gs` vào Google Sheets và chạy hàm `setupHeThong()`, toàn bộ 3 tab, dòng tiêu đề, định dạng cột, dropdown và công thức dưới đây sẽ được khởi tạo tự động.
+> **Lưu ý:** Khi dán mã nguồn `apps-script/Code.gs` vào Google Sheets và chạy hàm `setupHeThong()`, toàn bộ 3 tab, dòng tiêu đề, định dạng cột, dropdown và công thức dưới đây sẽ được khởi tạo tự động. `Code.gs` tự nhận diện ngôn ngữ/vùng (`Locale`) của Google Sheets để dùng dấu `;` cho vùng **Việt Nam (`vi_VN`)** hoặc dấu `,` cho vùng **Mỹ (`en_US`)**, tránh lỗi `#ERROR!`.
 
 ---
 
@@ -122,5 +122,7 @@ Hàng **1** gồm 3 cột: `Tham_So` (Cột A), `Gia_Tri` (Cột B), `Mo_Ta` (C�
 | `THOI_LUONG_SAN_BAY_PHUT` | `120` | Thời lượng dự kiến chuyến `Sân bay` (phút). |
 | `THOI_LUONG_LIEN_TINH_PHUT` | `240` | Thời lượng dự kiến chuyến `Liên tỉnh` (phút). |
 | `MUI_GIO` | `Asia/Ho_Chi_Minh` | Múi giờ chuẩn của hệ thống. |
+| `SDT_ADMIN` | `0901234567` | SĐT Admin để mở lịch quản lý khi nhập vào ô Tra cứu (hỗ trợ nhiều số cách nhau bằng dấu phẩy; để trống sẽ tự dùng `SDT_HOTLINE`). |
+| `MAT_KHAU_ADMIN` | `123456` | Mật khẩu mở lịch quản lý sau khi nhập `SDT_ADMIN` (hỗ trợ tương thích ngược với `MA_PIN_ADMIN`). **Nên đổi ngay.** |
 
 > **Khả năng tương thích tham số:** `Code.gs` tự động hỗ trợ cả tên tham số cũ `SO_GHE_TOI_DA` (fallback cho `SO_KHACH_TOI_DA`) và `THOI_LUONG_CHUYEN_MAC_DINH` (fallback cho `THOI_LUONG_MAC_DINH_PHUT`) nếu bạn đã tạo sheet thủ công trước đó.

@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&display=swap"
+    rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -35,7 +38,7 @@
         @apply mt-1.5 hidden text-xs font-medium text-rose-600;
       }
       .chip {
-        @apply shrink-0 cursor-pointer select-none rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-teal-400 active:scale-95;
+        @apply inline-flex shrink-0 cursor-pointer select-none items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-teal-400 active:scale-95;
       }
       .chip.is-active {
         @apply border-teal-600 bg-teal-600 text-white shadow-sm shadow-teal-600/30;
@@ -44,7 +47,7 @@
         @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 px-5 py-3.5 text-[15px] font-bold text-white shadow-lg shadow-teal-600/25 transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
       }
       .btn-ghost {
-        @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50 active:scale-[0.98];
+        @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-[14px] font-semibold text-slate-700 transition hover:bg-slate-50 active:scale-[0.98];
       }
       .card {
         @apply rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5;
@@ -63,6 +66,29 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    .mi {
+      font-family: 'Material Symbols Rounded';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+      vertical-align: middle;
+    }
+
+    .mi-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+
     .hero-bg {
       background:
         radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.18) 0, transparent 40%),
@@ -71,7 +97,7 @@
     }
 
     .fade-in {
-      animation: fadeIn .35s ease both;
+      animation: fadeIn .32s ease both;
     }
 
     @keyframes fadeIn {
@@ -201,6 +227,17 @@
       opacity: .6;
       cursor: pointer;
     }
+
+    .thin-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .thin-scroll::-webkit-scrollbar { height: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .thin-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
 
@@ -208,11 +245,12 @@
 
   <!-- ==================== HERO ==================== -->
   <header class="hero-bg px-4 pb-16 pt-5 text-white sm:pt-7">
-    <div class="mx-auto max-w-xl">
+    <div id="heroWrap" class="mx-auto max-w-xl transition-all duration-300">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 text-xl ring-1 ring-white/25">
-            🚗</div>
+          <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+            <span class="mi mi-fill text-[22px] text-white">directions_car</span>
+          </div>
           <div class="leading-tight">
             <p class="text-[11px] font-semibold uppercase tracking-widest text-teal-100">Đặt xe hợp đồng</p>
             <h1 id="serviceName" class="text-base font-extrabold sm:text-lg">Xe Dịch Vụ 5 Chỗ (VF 5)</h1>
@@ -220,154 +258,198 @@
         </div>
         <a id="hotlineBtn" href="tel:0901234567"
           class="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-teal-700 shadow-lg shadow-teal-900/20 transition active:scale-95">
-          <span class="relative flex h-2 w-2"><span
-              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span
-              class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
+          <span class="mi mi-fill text-[15px] text-emerald-600">call</span>
           <span id="hotlineText">0901234567</span>
         </a>
       </div>
 
-      <h2 class="mt-6 text-2xl font-extrabold leading-tight sm:text-3xl">Đặt chuyến chỉ trong<br class="sm:hidden" /> 3
-        bước đơn giản</h2>
-      <p class="mt-1.5 text-sm text-teal-50/90">Không cần tài khoản • Xác minh bằng số điện thoại • Tài xế gọi lại xác
-        nhận</p>
+      <h2 id="heroHeading" class="mt-5 text-2xl font-extrabold leading-tight sm:text-3xl">Đặt chuyến chỉ trong<br
+          class="sm:hidden" /> 3 bước đơn giản</h2>
+      <p id="heroSub" class="mt-1.5 text-sm text-teal-50/90">Không cần tài khoản • Xác minh bằng số điện thoại • Tài xế
+        gọi lại xác nhận</p>
 
-      <div class="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 text-[12px] font-semibold">
-        <span class="shrink-0 rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/20">🛡️ Tối đa <span
-            class="js-max-total">5</span> người/xe</span>
-        <span class="shrink-0 rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/20">📱 Xác minh qua SĐT</span>
-        <span class="shrink-0 rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/20">📄 Hợp đồng điện tử</span>
-        <span class="shrink-0 rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/20">👶 Ghế trẻ em</span>
+      <div id="heroBadges" class="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 text-[12px] font-semibold">
+        <span
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/20">
+          <span class="mi text-[15px]">verified_user</span>Tối đa <span class="js-max-total">5</span> người/xe
+        </span>
+        <span
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/20">
+          <span class="mi text-[15px]">smartphone</span>Xác minh qua SĐT
+        </span>
+        <span
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/20">
+          <span class="mi text-[15px]">description</span>Hợp đồng điện tử
+        </span>
+        <span
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/20">
+          <span class="mi text-[15px]">child_care</span>Ghế trẻ em
+        </span>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto -mt-11 max-w-xl px-3 pb-10 sm:px-4">
+  <main id="mainWrap" class="mx-auto -mt-11 max-w-xl px-3 pb-10 transition-all duration-300 sm:px-4">
 
     <!-- Banner xem trước -->
     <div id="previewBanner"
-      class="fade-in mb-3 hidden rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 shadow-sm">
-      <strong>🧪 Chế độ xem trước:</strong> Bạn đang mở file ngoài Google Apps Script. Mọi thao tác chỉ là <b>dữ liệu mô
-        phỏng</b> để xem giao diện, không ghi vào Google Sheets.
+      class="fade-in mb-3 hidden items-start gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 shadow-sm">
+      <span class="mi mi-fill text-[18px] text-amber-600">science</span>
+      <div><strong>Chế độ xem trước:</strong> Chạy bằng dữ liệu mô phỏng. Thử SĐT khách <b
+          class="font-mono">0912345678</b>, hoặc SĐT Admin <b class="font-mono">0901234567</b> (mật khẩu <b
+          class="font-mono">123456</b>).</div>
     </div>
 
-    <!-- ==================== TAB SWITCHER ==================== -->
+    <!-- ==================== TAB SWITCHER (2 TAB) ==================== -->
     <nav
       class="mb-3 grid grid-cols-2 gap-1 rounded-2xl bg-white p-1.5 shadow-lg shadow-slate-900/5 ring-1 ring-slate-200/70">
       <button id="tabBook" type="button" onclick="switchTab('book')"
         class="flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold transition">
-        <span>🚘</span><span>Đặt xe mới</span>
+        <span class="mi text-[19px]">local_taxi</span><span>Đặt xe mới</span>
       </button>
       <button id="tabLookup" type="button" onclick="switchTab('lookup')"
         class="flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold transition">
-        <span>🔎</span><span>Tra cứu đơn</span>
+        <span class="mi text-[19px]">manage_search</span><span>Tra cứu / Quản lý</span>
       </button>
     </nav>
 
     <!-- ==================================================================== -->
-    <!-- ======================= PANEL: ĐẶT XE ============================== -->
+    <!-- ======================= PANEL 1: ĐẶT XE ============================ -->
     <!-- ==================================================================== -->
     <section id="panelBook">
-
-      <!-- WIZARD -->
       <div id="wizard" class="card">
-        <!-- Progress -->
         <ol id="progress" class="mb-5 flex items-start"></ol>
 
         <!-- ===== BƯỚC 1: HÀNH TRÌNH ===== -->
         <div id="step1" class="step fade-in space-y-6">
-          <!-- Loại dịch vụ -->
           <div>
-            <h3 class="section-title"><span
-                class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-sm">🧭</span>Bạn muốn đi đâu?
+            <h3 class="section-title">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><span
+                  class="mi text-[18px]">explore</span></span>
+              Bạn muốn đi đâu?
             </h3>
             <div id="serviceCards" class="grid grid-cols-3 gap-2.5"></div>
           </div>
 
-          <!-- Lộ trình -->
           <div>
-            <h3 class="section-title"><span
-                class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-sm">📍</span>Lộ trình</h3>
+            <h3 class="section-title">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><span
+                  class="mi text-[18px]">route</span></span>
+              Lộ trình
+            </h3>
             <div class="relative rounded-3xl border border-slate-200 bg-slate-50/70 p-3">
               <div class="flex gap-3">
                 <div class="flex flex-col items-center pt-4">
-                  <span class="h-3.5 w-3.5 rounded-full border-[3px] border-emerald-500 bg-white"></span>
+                  <span class="mi mi-fill text-[16px] text-emerald-600">trip_origin</span>
                   <span class="route-line my-1 w-[2px] flex-1"></span>
-                  <span class="text-base leading-none">📍</span>
+                  <span class="mi mi-fill text-[18px] text-rose-500">location_on</span>
                 </div>
                 <div class="flex-1 space-y-2.5">
                   <div>
                     <label for="diemDon"
                       class="mb-1 block text-[11px] font-bold uppercase tracking-wider text-emerald-700">Điểm
                       đón</label>
-                    <input id="diemDon" type="text" class="field" autocomplete="street-address"
+                    <input id="diemDon" type="text" class="field pr-11" autocomplete="street-address"
                       placeholder="Số nhà, đường, phường/xã, quận…" />
                     <p id="err-diemDon" class="err"></p>
                   </div>
                   <div>
                     <label for="diemTra"
                       class="mb-1 block text-[11px] font-bold uppercase tracking-wider text-rose-600">Điểm trả</label>
-                    <input id="diemTra" type="text" class="field"
+                    <input id="diemTra" type="text" class="field pr-11"
                       placeholder="Địa chỉ đến, sân bay, bệnh viện, khách sạn…" />
                     <p id="err-diemTra" class="err"></p>
                   </div>
                 </div>
               </div>
               <button type="button" onclick="swapRoute()" title="Đảo chiều điểm đón / trả"
-                class="absolute right-5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-base shadow-md transition hover:rotate-180 active:scale-90">⇅</button>
+                class="absolute right-5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md transition hover:rotate-180 hover:text-teal-700 active:scale-90">
+                <span class="mi text-[19px]">swap_vert</span>
+              </button>
             </div>
           </div>
 
-          <!-- Ngày đón -->
           <div>
-            <h3 class="section-title"><span
-                class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-sm">📅</span>Ngày đón</h3>
-            <div id="dateChips" class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1"></div>
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <h3 class="section-title !mb-0">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><span
+                    class="mi text-[18px]">calendar_today</span></span>
+                Ngày đón
+              </h3>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="scrollStrip('dateChips', -220)" aria-label="Cuộn ngày sang trái"
+                  class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-teal-400 hover:text-teal-700 active:scale-90">
+                  <span class="mi text-[18px]">chevron_left</span>
+                </button>
+                <button type="button" onclick="scrollStrip('dateChips', 220)" aria-label="Cuộn ngày sang phải"
+                  class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-teal-400 hover:text-teal-700 active:scale-90">
+                  <span class="mi text-[18px]">chevron_right</span>
+                </button>
+              </div>
+            </div>
+            <div id="dateChips" class="thin-scroll flex gap-2 overflow-x-auto pb-2 cursor-grab active:cursor-grabbing"></div>
             <input id="ngayDon" type="date" class="sr-only" />
           </div>
 
-          <!-- Giờ đón -->
           <div>
-            <h3 class="section-title"><span
-                class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-sm">⏰</span>Giờ đón</h3>
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <h3 class="section-title !mb-0">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><span
+                    class="mi text-[18px]">schedule</span></span>
+                Giờ đón
+              </h3>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="scrollStrip('timeChips', -220)" aria-label="Cuộn giờ sang trái"
+                  class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-teal-400 hover:text-teal-700 active:scale-90">
+                  <span class="mi text-[18px]">chevron_left</span>
+                </button>
+                <button type="button" onclick="scrollStrip('timeChips', 220)" aria-label="Cuộn giờ sang phải"
+                  class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-teal-400 hover:text-teal-700 active:scale-90">
+                  <span class="mi text-[18px]">chevron_right</span>
+                </button>
+              </div>
+            </div>
             <div class="flex items-center gap-3">
               <input id="gioDon" type="time" step="300"
-                class="field max-w-[150px] text-center text-lg font-bold tracking-wide" />
+                class="field w-[178px] shrink-0 px-3 text-center text-base font-bold tracking-wide" />
               <div id="durationHint" class="flex-1 text-xs leading-snug text-slate-500"></div>
             </div>
-            <div id="timeChips" class="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1"></div>
+            <div id="timeChips" class="thin-scroll mt-3 flex gap-2 overflow-x-auto pb-2 cursor-grab active:cursor-grabbing"></div>
             <p id="err-gioDon" class="err"></p>
           </div>
 
-          <!-- Trạng thái lịch -->
           <div id="scheduleBadge" class="hidden"></div>
         </div>
 
         <!-- ===== BƯỚC 2: HÀNH KHÁCH ===== -->
         <div id="step2" class="step hidden space-y-6">
           <div>
-            <h3 class="section-title"><span
-                class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-sm">👥</span>Có bao nhiêu
-              hành khách?</h3>
-            <p class="-mt-1 mb-4 text-xs text-slate-500">Chạm vào ghế hoặc dùng nút <b>−</b> / <b>+</b>. Trẻ em cũng
-              được tính là 1 hành khách.</p>
+            <h3 class="section-title">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><span
+                  class="mi text-[18px]">groups</span></span>
+              Có bao nhiêu hành khách?
+            </h3>
+            <p class="-mt-1 mb-4 text-xs text-slate-500">Chạm vào ghế trên sơ đồ hoặc dùng nút <b>−</b> / <b>+</b>. Trẻ
+              em cũng được tính là 1 hành khách.</p>
 
             <div class="flex flex-col items-center gap-5 sm:flex-row sm:items-center sm:justify-center sm:gap-8">
-              <!-- Sơ đồ ghế -->
-              <div id="seatMap" class="car-body w-[200px] px-4 pb-5 pt-3"></div>
+              <div id="seatMap" class="car-body w-[204px] px-4 pb-5 pt-3"></div>
 
-              <!-- Bộ đếm -->
               <div class="w-full max-w-[240px] text-center">
                 <div id="paxStepper"
                   class="flex items-center justify-between rounded-3xl border border-slate-200 bg-white p-2 shadow-sm">
-                  <button type="button" onclick="changePax(-1)"
-                    class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-2xl font-bold text-slate-700 transition active:scale-90">−</button>
+                  <button type="button" onclick="changePax(-1)" aria-label="Giảm số khách"
+                    class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-700 transition hover:bg-slate-200 active:scale-90">
+                    <span class="mi text-[24px]">remove</span>
+                  </button>
                   <div>
                     <div id="paxNumber" class="text-4xl font-extrabold leading-none text-slate-900">1</div>
                     <div class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">hành khách</div>
                   </div>
-                  <button type="button" onclick="changePax(1)"
-                    class="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-600 text-2xl font-bold text-white shadow-md shadow-teal-600/30 transition active:scale-90">+</button>
+                  <button type="button" onclick="changePax(1)" aria-label="Tăng số khách"
+                    class="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-600 text-white shadow-md shadow-teal-600/30 transition hover:bg-teal-700 active:scale-90">
+                    <span class="mi text-[24px]">add</span>
+                  </button>
                 </div>
 
                 <div class="mt-4">
@@ -384,20 +466,20 @@
               </div>
             </div>
 
-            <!-- Cảnh báo pháp lý sức chứa -->
             <div id="capacityLegal"
               class="mt-5 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900">
-              <span class="text-lg leading-none">⚠️</span>
+              <span class="mi mi-fill mt-0.5 text-[20px] text-amber-600">warning</span>
               <p><b>Quy định an toàn:</b> Xe <b class="js-seat-total">5</b> chỗ (VD: VinFast VF 5) chở tối đa <b
                   class="js-max-pax">4</b> hành khách + 1 tài xế = <b class="js-max-total">5</b> người, <b>tính cả trẻ
-                  em</b>. Đoàn đông hơn vui lòng gọi hotline để được sắp xếp thêm xe.</p>
+                  em</b>. Đoàn đông hơn vui lòng gọi hotline để sắp xếp thêm xe.</p>
             </div>
           </div>
 
-          <!-- Ghế trẻ em -->
           <label for="coTreEmDuoi10"
             class="flex cursor-pointer items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50/60">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky-50 text-2xl">👶</span>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky-50 text-sky-600">
+              <span class="mi mi-fill text-[24px]">child_care</span>
+            </span>
             <span class="flex-1">
               <span class="block text-sm font-bold text-slate-900">Có trẻ em dưới 10 tuổi?</span>
               <span class="block text-xs text-slate-500">Cao dưới 1,35m — tài xế sẽ chuẩn bị ghế an toàn phù hợp.</span>
@@ -410,11 +492,12 @@
             </span>
           </label>
 
-          <!-- Ghi chú -->
           <div>
-            <h3 class="section-title"><span
-                class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-sm">📝</span>Yêu cầu thêm
-              <span class="text-xs font-medium text-slate-400">(không bắt buộc)</span></h3>
+            <h3 class="section-title">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><span
+                  class="mi text-[18px]">edit_note</span></span>
+              Yêu cầu thêm <span class="text-xs font-medium text-slate-400">(không bắt buộc)</span>
+            </h3>
             <div id="noteChips" class="mb-3 flex flex-wrap gap-2"></div>
             <textarea id="ghiChu" rows="2" class="field resize-none"
               placeholder="VD: Đón ở sảnh B, có 2 vali lớn…"></textarea>
@@ -424,9 +507,11 @@
         <!-- ===== BƯỚC 3: LIÊN HỆ & XÁC NHẬN ===== -->
         <div id="step3" class="step hidden space-y-6">
           <div>
-            <h3 class="section-title"><span
-                class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-sm">🙋</span>Thông tin liên
-              hệ</h3>
+            <h3 class="section-title">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><span
+                  class="mi text-[18px]">person</span></span>
+              Thông tin liên hệ
+            </h3>
             <div class="space-y-3.5">
               <div>
                 <label for="hoTen" class="label">Họ và tên <span class="text-rose-500">*</span></label>
@@ -435,8 +520,9 @@
               </div>
 
               <div class="rounded-2xl border border-teal-100 bg-teal-50/50 p-3.5">
-                <div class="mb-2.5 flex items-center gap-2 text-xs font-bold text-teal-800">
-                  <span>📱</span><span>Số điện thoại dùng để xác minh đơn hàng</span>
+                <div class="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-teal-800">
+                  <span class="mi text-[17px]">verified_user</span>
+                  <span>Số điện thoại dùng để xác minh đơn hàng</span>
                 </div>
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
@@ -444,8 +530,7 @@
                     <div class="relative">
                       <input id="sdt" type="tel" inputmode="numeric" class="field pr-10" autocomplete="tel"
                         placeholder="09xx xxx xxx" />
-                      <span id="sdtIcon"
-                        class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-base"></span>
+                      <span id="sdtIcon" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></span>
                     </div>
                     <p id="err-sdt" class="err"></p>
                   </div>
@@ -455,12 +540,12 @@
                       <input id="xacNhanSdt" type="tel" inputmode="numeric" class="field pr-10"
                         placeholder="Nhập lại để chắc chắn" />
                       <span id="xacNhanSdtIcon"
-                        class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-base"></span>
+                        class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></span>
                     </div>
                     <p id="err-xacNhanSdt" class="err"></p>
                   </div>
                 </div>
-                <p class="mt-2.5 text-[11px] leading-relaxed text-teal-900/70">Tài xế sẽ gọi/Zalo số này để xác nhận.
+                <p class="mt-2.5 text-[11px] leading-relaxed text-teal-900/75">Tài xế sẽ gọi/Zalo số này để xác nhận.
                   Bạn cũng dùng <b>Mã đơn + SĐT</b> để tra cứu hoặc hủy chuyến.</p>
               </div>
 
@@ -473,18 +558,18 @@
             </div>
           </div>
 
-          <!-- Tóm tắt chuyến -->
           <div>
-            <h3 class="section-title"><span
-                class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-sm">🧾</span>Kiểm tra lại
-              chuyến đi</h3>
+            <h3 class="section-title">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700"><span
+                  class="mi text-[18px]">receipt_long</span></span>
+              Kiểm tra lại chuyến đi
+            </h3>
             <div id="summaryCard"></div>
           </div>
 
-          <!-- Hợp đồng điện tử -->
           <div class="rounded-2xl border border-sky-200 bg-sky-50 p-4">
             <div class="flex gap-3">
-              <span class="text-xl leading-none">📄</span>
+              <span class="mi mi-fill mt-0.5 text-[22px] text-sky-600">contract</span>
               <div class="text-xs leading-relaxed text-sky-950">
                 <p class="mb-1 text-sm font-bold">Lưu ý về hợp đồng vận tải điện tử</p>
                 <p class="text-sky-900/90">Họ tên, SĐT, điểm đón, điểm trả và thời gian được lưu trữ an toàn để điều
@@ -492,7 +577,7 @@
               </div>
             </div>
             <label for="dongYHopDongDienTu"
-              class="mt-3 flex cursor-pointer items-start gap-3 rounded-xl bg-white/70 p-3">
+              class="mt-3 flex cursor-pointer items-start gap-3 rounded-xl bg-white/75 p-3">
               <input id="dongYHopDongDienTu" type="checkbox"
                 class="mt-0.5 h-5 w-5 shrink-0 rounded-md border-sky-300 accent-teal-600" />
               <span class="text-xs font-semibold text-sky-950">Tôi xác nhận thông tin trên là chính xác và đồng ý để tài
@@ -502,26 +587,30 @@
           </div>
         </div>
 
-        <!-- ===== THANH ĐIỀU HƯỚNG DÍNH ĐÁY ===== -->
+        <!-- THANH ĐIỀU HƯỚNG DÍNH ĐÁY -->
         <div
           class="sticky bottom-0 z-10 -mx-4 -mb-4 mt-6 rounded-b-3xl border-t border-slate-100 bg-white/95 px-4 pb-4 pt-3 backdrop-blur sm:-mx-5 sm:-mb-5 sm:px-5 sm:pb-5">
           <div class="flex gap-2.5">
-            <button id="btnBack" type="button" onclick="prevStep()" class="btn-ghost hidden w-28">‹ Quay lại</button>
+            <button id="btnBack" type="button" onclick="prevStep()" class="btn-ghost hidden">
+              <span class="mi text-[18px]">chevron_left</span><span>Quay lại</span>
+            </button>
             <button id="btnNext" type="button" onclick="nextStep()" class="btn-primary flex-1">
               <span id="btnNextSpinner" class="spinner hidden"></span>
-              <span id="btnNextText">Tiếp tục ›</span>
+              <span id="btnNextText">Tiếp tục</span>
+              <span id="btnNextIcon" class="mi text-[19px]">chevron_right</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- ===== MÀN HÌNH THÀNH CÔNG (VÉ ĐẶT XE) ===== -->
+      <!-- MÀN HÌNH THÀNH CÔNG -->
       <div id="successView" class="hidden fade-in">
         <div class="overflow-hidden rounded-3xl bg-white shadow-xl shadow-slate-900/5 ring-1 ring-slate-200/70">
           <div class="bg-gradient-to-br from-emerald-500 to-teal-600 px-5 pb-8 pt-7 text-center text-white">
             <div
-              class="pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-3xl text-emerald-600 shadow-lg">
-              ✓</div>
+              class="pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-emerald-600 shadow-lg">
+              <span class="mi mi-fill text-[36px]">check_circle</span>
+            </div>
             <h2 class="mt-3 text-xl font-extrabold">Đặt xe thành công!</h2>
             <p class="mt-1 text-sm text-emerald-50">Tài xế sẽ gọi xác nhận qua SĐT <b id="okPhone"></b></p>
           </div>
@@ -533,36 +622,52 @@
                 <p id="okCode" class="font-mono text-xl font-extrabold tracking-wide text-teal-700"></p>
               </div>
               <button type="button" onclick="copyCode()" id="copyBtn"
-                class="rounded-xl bg-white px-3 py-2 text-xs font-bold text-teal-700 shadow-sm ring-1 ring-slate-200 transition active:scale-95">📋
-                Sao chép</button>
+                class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-teal-700 shadow-sm ring-1 ring-slate-200 transition active:scale-95">
+                <span class="mi text-[16px]">content_copy</span><span>Sao chép</span>
+              </button>
             </div>
             <div id="okDetails" class="mt-4"></div>
             <div id="okConflict"
-              class="mt-3 hidden rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"></div>
-            <p class="mt-4 text-center text-xs text-slate-500">💡 Hãy chụp màn hình hoặc lưu lại <b>Mã đơn</b> để tra
-              cứu nhanh.</p>
+              class="mt-3 hidden items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+            </div>
+            <p class="mt-4 flex items-center justify-center gap-1 text-center text-xs text-slate-500">
+              <span class="mi text-[16px] text-amber-500">lightbulb</span>
+              <span>Hãy chụp màn hình hoặc lưu lại <b>Mã đơn</b> để tra cứu nhanh.</span>
+            </p>
           </div>
         </div>
 
         <div class="mt-3 grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="openLastOrder()" class="btn-primary col-span-2">🔎 Xem trạng thái đơn</button>
-          <a id="okHotline" href="tel:0901234567" class="btn-ghost">📞 Gọi tổng đài</a>
-          <button type="button" onclick="startNewBooking()" class="btn-ghost">＋ Đặt chuyến khác</button>
+          <button type="button" onclick="openLastOrder()" class="btn-primary col-span-2">
+            <span class="mi text-[19px]">manage_search</span><span>Xem trạng thái đơn</span>
+          </button>
+          <a id="okHotline" href="tel:0901234567" class="btn-ghost">
+            <span class="mi text-[18px] text-teal-700">call</span><span>Gọi tổng đài</span>
+          </a>
+          <button type="button" onclick="startNewBooking()" class="btn-ghost">
+            <span class="mi text-[18px]">add_circle</span><span>Đặt chuyến khác</span>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ==================================================================== -->
-    <!-- ======================= PANEL: TRA CỨU ============================= -->
+    <!-- ============== PANEL 2: TRA CỨU ĐƠN & QUẢN LÝ LỊCH ================= -->
     <!-- ==================================================================== -->
-    <section id="panelLookup" class="hidden">
-      <div class="card fade-in">
+    <section id="panelLookup" class="hidden space-y-3">
+
+      <!-- Ô NHẬP DUY NHẤT (MÃ ĐƠN HOẶC SỐ ĐIỆN THOẠI) -->
+      <div id="lookupEntryCard" class="card fade-in">
         <div class="mb-4 flex items-start gap-3">
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-50 text-2xl">🔐</span>
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
+            <span class="mi mi-fill text-[24px]">verified_user</span>
+          </span>
           <div>
-            <h2 class="text-base font-extrabold text-slate-900">Tra cứu & xác minh đơn</h2>
-            <p class="text-xs leading-relaxed text-slate-500">Nhập SĐT đã đặt để xem các đơn gần nhất. Thêm <b>Mã
-                đơn</b> để xem chi tiết, xác nhận hoặc hủy chuyến.</p>
+            <h2 class="text-base font-extrabold text-slate-900">Tra cứu đơn & Quản lý</h2>
+            <p class="text-xs leading-relaxed text-slate-500">
+              Nhập <b>Số điện thoại</b> hoặc <b>Mã đơn</b>. SĐT khách vào quản lý chuyến đi; SĐT quản trị nhập mật khẩu
+              để mở lịch điều phối.
+            </p>
           </div>
         </div>
 
@@ -570,23 +675,200 @@
 
         <div class="space-y-3">
           <div>
-            <label for="lkSdt" class="label">Số điện thoại đã đặt <span class="text-rose-500">*</span></label>
-            <input id="lkSdt" type="tel" inputmode="numeric" class="field" placeholder="09xx xxx xxx" />
-            <p id="err-lkSdt" class="err"></p>
+            <label for="lkQuery" class="label">Số điện thoại hoặc Mã đơn <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <span class="mi text-[20px]">person_search</span>
+              </span>
+              <input id="lkQuery" type="text" class="field pl-11" placeholder="VD: 0912345678 hoặc DX-20261231-001" />
+            </div>
+            <p id="err-lkQuery" class="err"></p>
           </div>
-          <div>
-            <label for="lkMaDon" class="label">Mã đơn <span class="text-xs font-medium text-slate-400">(để trống nếu
-                không nhớ)</span></label>
-            <input id="lkMaDon" type="text" class="field font-mono uppercase" placeholder="DX-20261231-001" />
-          </div>
-          <button id="lkBtn" type="button" onclick="submitLookup()" class="btn-primary w-full">
+          <button id="lkBtn" type="button" onclick="submitSmartLookup()" class="btn-primary w-full">
             <span id="lkSpinner" class="spinner hidden"></span>
-            <span>Tra cứu đơn</span>
+            <span class="mi text-[19px]">arrow_forward</span><span>Tiếp tục</span>
           </button>
         </div>
       </div>
 
-      <div id="lkResult" class="mt-3 space-y-3"></div>
+      <!-- BƯỚC PHỤ 1: XÁC MINH SĐT KHI NHẬP MÃ ĐƠN -->
+      <div id="orderPhoneVerifyCard" class="card fade-in hidden">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+              <span class="mi mi-fill text-[22px]">confirmation_number</span>
+            </span>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Xác minh đơn hàng</p>
+              <p id="pendingOrderCode" class="font-mono text-base font-extrabold text-teal-800"></p>
+            </div>
+          </div>
+          <button type="button" onclick="resetLookupFlow()"
+            class="text-xs font-bold text-slate-500 hover:text-slate-800">Đổi mã khác</button>
+        </div>
+        <p class="mt-2.5 text-xs text-slate-500">Nhập đúng <b>Số điện thoại đã đặt</b> để xác minh chính chủ và mở chi
+          tiết chuyến đi.</p>
+        <div class="mt-3 space-y-3">
+          <div>
+            <label for="verifyOrderPhone" class="label">Số điện thoại đã đặt <span
+                class="text-rose-500">*</span></label>
+            <input id="verifyOrderPhone" type="tel" inputmode="numeric" class="field" placeholder="09xx xxx xxx" />
+            <p id="err-verifyOrderPhone" class="err"></p>
+          </div>
+          <button id="verifyOrderBtn" type="button" onclick="submitOrderPhoneVerify()" class="btn-primary w-full">
+            <span id="verifyOrderSpinner" class="spinner hidden"></span>
+            <span class="mi text-[19px]">verified</span><span>Xác minh & Xem đơn</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BƯỚC PHỤ 2: NHẬP MẬT KHẨU KHI NHẬN DIỆN SĐT ADMIN -->
+      <div id="adminLoginCard" class="card fade-in hidden">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+              <span class="mi mi-fill text-[22px]">admin_panel_settings</span>
+            </span>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Đã nhận diện SĐT quản trị</p>
+              <p id="adminDetectedPhone" class="font-mono text-base font-extrabold text-slate-900"></p>
+            </div>
+          </div>
+          <button type="button" onclick="resetLookupFlow()"
+            class="text-xs font-bold text-slate-500 hover:text-slate-800">Đổi số khác</button>
+        </div>
+        <p class="mt-2.5 text-xs text-slate-500">Nhập <b>Mật khẩu quản trị</b> (ô <code>MAT_KHAU_ADMIN</code> trong tab
+          <code>Cau_Hinh</code>) để mở lịch điều phối.</p>
+
+        <div class="mt-3 space-y-3">
+          <div>
+            <label for="adminPinInput" class="label">Mật khẩu quản trị</label>
+            <div class="relative">
+              <input id="adminPinInput" type="password" class="field pr-12 font-mono tracking-widest"
+                placeholder="Nhập mật khẩu" />
+              <button type="button" onclick="togglePinVisibility()" aria-label="Hiện/ẩn mật khẩu"
+                class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-700">
+                <span id="pinEyeIcon" class="mi text-[20px]">visibility</span>
+              </button>
+            </div>
+            <p id="err-adminPinInput" class="err"></p>
+          </div>
+          <button id="adminLoginBtn" type="button" onclick="loginAdmin()" class="btn-primary w-full">
+            <span id="adminLoginSpinner" class="spinner hidden"></span>
+            <span class="mi text-[19px]">lock_open</span><span>Mở lịch quản lý</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KẾT QUẢ QUẢN LÝ ĐƠN CỦA KHÁCH HÀNG -->
+      <div id="lkResult" class="space-y-3"></div>
+
+      <!-- BẢNG ĐIỀU KHIỂN LỊCH TRỰC QUAN CHO ADMIN (HIỆN KHI ĐĂNG NHẬP THÀNH CÔNG) -->
+      <div id="adminDashboard" class="hidden space-y-3 fade-in">
+
+        <!-- Cảnh báo nếu đang dùng mật khẩu mặc định -->
+        <div id="adminPinWarn"
+          class="hidden items-center gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+          <span class="mi mi-fill text-[18px] text-amber-600">security</span>
+          <span>Bạn đang dùng mật khẩu mặc định <b>123456</b>. Hãy đổi ô <code>MAT_KHAU_ADMIN</code> trong tab
+            <code>Cau_Hinh</code> để bảo mật dữ liệu.</span>
+        </div>
+
+        <!-- Thanh công cụ trên cùng -->
+        <div class="card flex flex-wrap items-center justify-between gap-2.5 !py-3">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="shiftAdminMonth(-1)" aria-label="Tháng trước"
+              class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 active:scale-95">
+              <span class="mi text-[20px]">chevron_left</span>
+            </button>
+            <div class="min-w-[130px] text-center">
+              <p id="adminMonthLabel" class="text-sm font-extrabold text-slate-900">Tháng 12 / 2026</p>
+            </div>
+            <button type="button" onclick="shiftAdminMonth(1)" aria-label="Tháng sau"
+              class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 active:scale-95">
+              <span class="mi text-[20px]">chevron_right</span>
+            </button>
+            <button type="button" onclick="jumpAdminToday()"
+              class="rounded-xl border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-bold text-teal-800 hover:bg-teal-100 active:scale-95">
+              Hôm nay
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <a id="adminSheetLink" href="#" target="_blank" rel="noopener" title="Mở Google Sheets"
+              class="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+              <span class="mi text-[17px] text-emerald-700">table_view</span><span
+                class="hidden sm:inline">Sheets</span>
+            </a>
+            <a id="adminCalLink" href="https://calendar.google.com/" target="_blank" rel="noopener"
+              title="Mở Google Calendar"
+              class="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+              <span class="mi text-[17px] text-sky-600">event</span><span class="hidden sm:inline">Calendar</span>
+            </a>
+            <button type="button" onclick="loadAdminMonth()" title="Tải lại lịch"
+              class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 active:scale-95">
+              <span id="adminRefreshIcon" class="mi text-[19px]">refresh</span>
+            </button>
+            <button type="button" onclick="logoutAdmin()" title="Đăng xuất Admin"
+              class="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 active:scale-95">
+              <span class="mi text-[18px]">logout</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 thẻ KPI tháng -->
+        <div id="adminKpis" class="grid grid-cols-3 gap-2.5"></div>
+
+        <!-- Bộ lọc trạng thái + Chế độ xem -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="adminFilterChips" class="no-scrollbar flex flex-1 gap-1.5 overflow-x-auto pb-1"></div>
+          <div class="flex shrink-0 rounded-xl bg-white p-1 ring-1 ring-slate-200">
+            <button id="viewBtnCal" type="button" onclick="setAdminView('calendar')"
+              class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold transition">
+              <span class="mi text-[16px]">calendar_view_month</span><span>Lịch</span>
+            </button>
+            <button id="viewBtnList" type="button" onclick="setAdminView('list')"
+              class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold transition">
+              <span class="mi text-[16px]">view_agenda</span><span>Danh sách</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LƯỚI LỊCH THÁNG TRỰC QUAN -->
+        <div id="adminCalendarCard" class="card !p-3 sm:!p-4">
+          <div
+            class="mb-2 grid grid-cols-7 gap-1 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <div>T2</div>
+            <div>T3</div>
+            <div>T4</div>
+            <div>T5</div>
+            <div>T6</div>
+            <div class="text-teal-700">T7</div>
+            <div class="text-rose-500">CN</div>
+          </div>
+          <div id="adminCalendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+
+          <!-- Chú thích màu trạng thái -->
+          <div
+            class="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
+            <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Chờ
+              XN</span>
+            <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-sky-500"></span>Đã
+              XN</span>
+            <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-indigo-500"></span>Đang
+              chạy</span>
+            <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Hoàn
+              thành</span>
+            <span class="inline-flex items-center gap-1"><span
+                class="h-2 w-2 rounded-full bg-rose-400"></span>Hủy</span>
+            <span class="inline-flex items-center gap-0.5 text-rose-600"><span
+                class="mi mi-fill text-[13px]">warning</span>Trùng lịch</span>
+          </div>
+        </div>
+
+        <!-- LỊCH CHI TIẾT NGÀY ĐANG CHỌN / DANH SÁCH THÁNG -->
+        <div id="adminAgendaWrap" class="space-y-2.5"></div>
+      </div>
     </section>
 
     <footer class="mt-8 text-center text-[11px] leading-relaxed text-slate-400">
@@ -597,22 +879,111 @@
 
   <!-- TOAST -->
   <div id="toast" class="pointer-events-none fixed inset-x-0 top-3 z-50 hidden px-4">
-    <div id="toastBox" class="fade-in mx-auto max-w-md rounded-2xl px-4 py-3 text-sm font-semibold shadow-2xl"></div>
+    <div id="toastBox"
+      class="fade-in mx-auto flex max-w-md items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold shadow-2xl">
+    </div>
   </div>
 
-  <!-- MODAL XÁC NHẬN HỦY -->
+  <!-- MODAL XÁC NHẬN HỦY (KHÁCH) -->
   <div id="cancelModal"
     class="fixed inset-0 z-40 hidden items-end justify-center bg-slate-900/50 p-3 backdrop-blur-sm sm:items-center">
     <div class="fade-in w-full max-w-sm rounded-3xl bg-white p-5 shadow-2xl">
-      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-rose-50 text-2xl">🗑️</div>
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+        <span class="mi mi-fill text-[28px]">event_busy</span>
+      </div>
       <h3 class="mt-3 text-center text-lg font-extrabold text-slate-900">Hủy chuyến này?</h3>
       <p class="mt-1 text-center text-sm text-slate-500">Đơn <b id="cancelCode" class="font-mono text-slate-800"></b> sẽ
         bị hủy và lịch chạy được giải phóng ngay.</p>
       <div class="mt-5 grid grid-cols-2 gap-2.5">
         <button type="button" onclick="closeCancelModal()" class="btn-ghost">Giữ chuyến</button>
         <button type="button" onclick="confirmCancel()"
-          class="inline-flex items-center justify-center rounded-2xl bg-rose-600 px-5 py-3.5 text-[15px] font-bold text-white shadow-lg shadow-rose-600/25 transition active:scale-[0.98]">Xác
-          nhận hủy</button>
+          class="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-rose-600 px-5 py-3 text-[14px] font-bold text-white shadow-lg shadow-rose-600/25 transition active:scale-[0.98]">
+          <span class="mi text-[18px]">delete</span><span>Xác nhận hủy</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CẬP NHẬT NHANH ĐƠN (ADMIN) -->
+  <div id="adminEditModal"
+    class="fixed inset-0 z-40 hidden items-end justify-center bg-slate-900/55 p-3 backdrop-blur-sm sm:items-center">
+    <div class="fade-in max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+            <span class="mi text-[20px]">edit_calendar</span>
+          </span>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Điều phối nhanh</p>
+            <h3 id="editModalCode" class="font-mono text-base font-extrabold text-slate-900"></h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminEdit()"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
+          <span class="mi text-[19px]">close</span>
+        </button>
+      </div>
+
+      <p id="editModalMeta" class="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600"></p>
+
+      <div class="mt-4 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="edTrangThai" class="label">Trạng thái</label>
+            <select id="edTrangThai" onchange="updateEditProfitPreview()" class="field !py-2.5 text-sm">
+              <option value="Chờ xác nhận">Chờ xác nhận</option>
+              <option value="Đã xác nhận">Đã xác nhận</option>
+              <option value="Đang chạy">Đang chạy</option>
+              <option value="Hoàn thành">Hoàn thành</option>
+              <option value="Hủy">Hủy</option>
+            </select>
+          </div>
+          <div>
+            <label for="edXacMinh" class="label">Xác minh SĐT</label>
+            <select id="edXacMinh" class="field !py-2.5 text-sm">
+              <option value="Chờ xác minh SĐT">Chờ xác minh SĐT</option>
+              <option value="Khách tự xác nhận SĐT">Khách tự xác nhận SĐT</option>
+              <option value="Đã gọi/Zalo xác minh">Đã gọi/Zalo xác minh</option>
+              <option value="Sai/Không liên lạc được">Sai/Không liên lạc được</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="edTaiXe" class="label">Tài xế phụ trách</label>
+          <input id="edTaiXe" type="text" class="field !py-2.5 text-sm" placeholder="VD: Nguyễn Văn Tài" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="edGiaCuoc" class="label">Giá cước (VNĐ)</label>
+            <input id="edGiaCuoc" type="number" min="0" step="10000" oninput="updateEditProfitPreview()"
+              class="field !py-2.5 text-sm" placeholder="0" />
+          </div>
+          <div>
+            <label for="edChiPhi" class="label">Chi phí (VNĐ)</label>
+            <input id="edChiPhi" type="number" min="0" step="10000" oninput="updateEditProfitPreview()"
+              class="field !py-2.5 text-sm" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between rounded-2xl bg-emerald-50 px-3.5 py-2.5 text-xs">
+          <span class="font-semibold text-emerald-800">Lợi nhuận dự tính (khi Hoàn thành)</span>
+          <strong id="edProfitPreview" class="text-sm font-extrabold text-emerald-700">0 ₫</strong>
+        </div>
+
+        <div>
+          <label for="edGhiChu" class="label">Ghi chú</label>
+          <textarea id="edGhiChu" rows="2" class="field !py-2 text-sm resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-5 flex gap-2.5">
+        <button type="button" onclick="closeAdminEdit()" class="btn-ghost flex-1">Đóng</button>
+        <button id="edSaveBtn" type="button" onclick="saveAdminEdit()" class="btn-primary flex-1">
+          <span id="edSaveSpinner" class="spinner hidden"></span>
+          <span class="mi text-[18px]">save</span><span>Lưu & đồng bộ</span>
+        </button>
       </div>
     </div>
   </div>
@@ -632,20 +1003,30 @@
     };
 
     var SERVICES = {
-      'Nội đô': { icon: '🏙️', desc: 'Trong thành phố' },
-      'Sân bay': { icon: '✈️', desc: 'Đưa / đón bay' },
-      'Liên tỉnh': { icon: '🛣️', desc: 'Đi tỉnh xa' }
+      'Nội đô': { icon: 'location_city', desc: 'Trong thành phố' },
+      'Sân bay': { icon: 'flight_takeoff', desc: 'Đưa / đón bay' },
+      'Liên tỉnh': { icon: 'map', desc: 'Đi tỉnh xa' }
     };
 
-    var NOTE_TAGS = ['🧳 Hành lý lớn', '🏢 Đón tại sảnh', '🧾 Cần hóa đơn VAT', '📄 Cần hợp đồng điện tử', '🐾 Có thú cưng', '🔁 Đi khứ hồi'];
+    var NOTE_TAGS = [
+      { icon: 'luggage', text: 'Hành lý lớn' },
+      { icon: 'apartment', text: 'Đón tại sảnh' },
+      { icon: 'receipt', text: 'Cần hóa đơn VAT' },
+      { icon: 'description', text: 'Cần hợp đồng điện tử' },
+      { icon: 'pets', text: 'Có thú cưng' },
+      { icon: 'sync_alt', text: 'Đi khứ hồi' }
+    ];
 
     var STEP_LABELS = ['Hành trình', 'Hành khách', 'Xác nhận'];
     var WEEKDAYS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    var ADMIN_FILTERS = ['Tất cả', 'Chờ xác nhận', 'Đã xác nhận', 'Đang chạy', 'Hoàn thành', 'Hủy', 'Trùng lịch'];
 
     var HAS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
     var RECENT_KEY = 'datxe_don_gan_nhat';
+    var ADMIN_SESSION_KEY = 'datxe_admin_session';
 
     var state = {
+      tab: 'book',
       step: 1,
       loaiDichVu: 'Nội đô',
       soKhach: 1,
@@ -653,12 +1034,28 @@
       schedule: null,
       lastOrder: null,
       currentOrder: null,
-      submitting: false
+      pendingOrderCode: '',
+      pendingAdminSdt: '',
+      submitting: false,
+      // Trạng thái Lịch Admin
+      adminSdt: '',
+      adminPassword: '',
+      adminMonth: ymd(new Date()).slice(0, 7),
+      adminSelectedDate: ymd(new Date()),
+      adminFilter: 'Tất cả',
+      adminView: 'calendar',
+      adminData: null,
+      editingOrder: null
     };
     var scheduleTimer = null;
 
+    // Helper Material Icon
+    function mi(name, cls, fill) {
+      return '<span class="mi' + (fill ? ' mi-fill' : '') + (cls ? ' ' + cls : '') + '">' + name + '</span>';
+    }
+
     // =====================================================================
-    // CẦU NỐI BACKEND (google.script.run) + DỮ LIỆU MÔ PHỎNG KHI XEM TRƯỚC
+    // CẦU NỐI BACKEND + MÔ PHỎNG KHI XEM TRƯỚC
     // =====================================================================
     function api(fnName) {
       var args = Array.prototype.slice.call(arguments, 1);
@@ -666,13 +1063,56 @@
         if (!HAS_GAS) {
           setTimeout(function () {
             try { resolve(MOCK[fnName].apply(null, args)); } catch (e) { reject(e); }
-          }, 700);
+          }, 450);
           return;
         }
         var runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
         runner[fnName].apply(runner, args);
       });
     }
+
+    // Dữ liệu mô phỏng cho chế độ xem trước offline
+    var mockOrders = (function () {
+      var now = new Date();
+      var ym = ymd(now).slice(0, 7);
+      var d0 = ymd(now);
+      var d1 = ymd(new Date(now.getFullYear(), now.getMonth(), Math.min(28, now.getDate() + 1)));
+      var d2 = ymd(new Date(now.getFullYear(), now.getMonth(), Math.max(1, now.getDate() - 1)));
+      return [
+        {
+          maDon: 'DX-' + d0.replace(/-/g, '') + '-001', thoiGianDat: d0 + ' 07:15:00', hoTen: 'Nguyễn Văn An', sdt: '0912345678',
+          email: 'an@example.com', ngayDon: d0, gioDon: '08:00', thoiLuongPhut: 120,
+          diemDon: '12 Lê Lợi, Quận 1', diemTra: 'Sân bay Tân Sơn Nhất (Ga quốc nội)',
+          loaiDichVu: 'Sân bay', soKhach: 3, ghiChu: 'Có 2 vali lớn', trangThai: 'Đã xác nhận',
+          taiXe: 'Trần Minh Tuấn', giaCuoc: 350000, chiPhi: 80000, loiNhuan: 0,
+          xacMinhSdt: 'Đã gọi/Zalo xác minh', gheTreEm: 'Có', canhBaoTrungLich: 'Không'
+        },
+        {
+          maDon: 'DX-' + d0.replace(/-/g, '') + '-002', thoiGianDat: d0 + ' 07:45:00', hoTen: 'Lê Thị Mai', sdt: '0987654321',
+          email: '', ngayDon: d0, gioDon: '08:30', thoiLuongPhut: 90,
+          diemDon: '88 Nguyễn Huệ, Quận 1', diemTra: 'Bệnh viện Chợ Rẫy',
+          loaiDichVu: 'Nội đô', soKhach: 2, ghiChu: 'Đón tại sảnh', trangThai: 'Chờ xác nhận',
+          taiXe: '', giaCuoc: 0, chiPhi: 0, loiNhuan: 0,
+          xacMinhSdt: 'Chờ xác minh SĐT', gheTreEm: 'Không', canhBaoTrungLich: 'Cảnh báo: trùng 1 cuốc'
+        },
+        {
+          maDon: 'DX-' + d1.replace(/-/g, '') + '-001', thoiGianDat: d0 + ' 10:00:00', hoTen: 'Phạm Quốc Bảo', sdt: '0909112233',
+          email: '', ngayDon: d1, gioDon: '06:30', thoiLuongPhut: 240,
+          diemDon: 'Khu đô thị Phú Mỹ Hưng, Q7', diemTra: 'TP. Vũng Tàu (Bãi Sau)',
+          loaiDichVu: 'Liên tỉnh', soKhach: 4, ghiChu: 'Cần hợp đồng điện tử', trangThai: 'Chờ xác nhận',
+          taiXe: '', giaCuoc: 1200000, chiPhi: 250000, loiNhuan: 0,
+          xacMinhSdt: 'Khách tự xác nhận SĐT', gheTreEm: 'Không', canhBaoTrungLich: 'Không'
+        },
+        {
+          maDon: 'DX-' + d2.replace(/-/g, '') + '-001', thoiGianDat: d2 + ' 09:00:00', hoTen: 'Hoàng Minh Đức', sdt: '0938556677',
+          email: '', ngayDon: d2, gioDon: '14:00', thoiLuongPhut: 120,
+          diemDon: 'Thảo Điền, TP. Thủ Đức', diemTra: 'Sân bay Tân Sơn Nhất',
+          loaiDichVu: 'Sân bay', soKhach: 2, ghiChu: '', trangThai: 'Hoàn thành',
+          taiXe: 'Trần Minh Tuấn', giaCuoc: 420000, chiPhi: 95000, loiNhuan: 325000,
+          xacMinhSdt: 'Đã gọi/Zalo xác minh', gheTreEm: 'Không', canhBaoTrungLich: 'Không'
+        }
+      ];
+    })();
 
     var MOCK = {
       layCauHinhCongKhai: function () { return CFG; },
@@ -684,31 +1124,93 @@
         };
       },
       xuLyDatXe: function (d) {
+        var ma = 'DX-' + d.ngayDon.replace(/-/g, '') + '-' + pad3(mockOrders.length + 1);
+        mockOrders.push({
+          maDon: ma, thoiGianDat: d.ngayDon + ' ' + d.gioDon + ':00', hoTen: d.hoTen, sdt: d.sdt, email: d.email,
+          ngayDon: d.ngayDon, gioDon: d.gioDon, thoiLuongPhut: getDuration(), diemDon: d.diemDon, diemTra: d.diemTra,
+          loaiDichVu: d.loaiDichVu, soKhach: d.soKhach, ghiChu: d.ghiChu, trangThai: 'Chờ xác nhận',
+          taiXe: '', giaCuoc: 0, chiPhi: 0, loiNhuan: 0, xacMinhSdt: 'Chờ xác minh SĐT',
+          gheTreEm: d.coTreEmDuoi10 ? 'Có' : 'Không', canhBaoTrungLich: 'Không'
+        });
         return {
-          ok: true, maDon: 'DX-' + d.ngayDon.replace(/-/g, '') + '-001', sdt: d.sdt,
-          ngayDon: d.ngayDon, gioDon: d.gioDon, diemDon: d.diemDon, diemTra: d.diemTra,
-          loaiDichVu: d.loaiDichVu, soKhach: d.soKhach, canhBaoTrungLich: '',
-          thongBao: 'Đã tiếp nhận đơn (mô phỏng).'
+          ok: true, maDon: ma, sdt: d.sdt, ngayDon: d.ngayDon, gioDon: d.gioDon,
+          diemDon: d.diemDon, diemTra: d.diemTra, loaiDichVu: d.loaiDichVu, soKhach: d.soKhach,
+          canhBaoTrungLich: '', thongBao: 'Đã tiếp nhận đơn (mô phỏng).'
         };
       },
       traCuuDonBangSDT: function (maDon, sdt) {
-        var base = {
-          maDon: maDon || 'DX-20261231-001', thoiGianDat: '2026-12-31 14:00:00', hoTen: 'Nguyễn Văn An', sdt: sdt,
-          ngayDon: '2026-12-31', gioDon: '18:30', diemDon: '12 Lê Lợi, Quận 1, TP.HCM', diemTra: 'Sân bay Tân Sơn Nhất (Ga quốc nội)',
-          loaiDichVu: 'Sân bay', soKhach: '3', ghiChu: '', trangThai: 'Đã xác nhận', taiXe: 'Trần Minh Tuấn',
-          giaCuoc: '350,000', xacMinhSdt: 'Chờ xác minh SĐT', gheTreEm: 'Có', canhBaoTrungLich: 'Không'
-        };
-        if (maDon) return { ok: true, mode: 'DETAIL', donHang: base };
+        var found = mockOrders.filter(function (o) { return o.sdt === sdt; });
+        if (maDon) {
+          var exact = mockOrders.find(function (o) { return o.maDon === maDon; });
+          if (!exact) return { ok: false, thongBao: 'Không tìm thấy mã đơn ' + maDon + '.' };
+          if (exact.sdt !== sdt) return { ok: false, thongBao: 'Số điện thoại không khớp với mã đơn ' + maDon + '.' };
+          return {
+            ok: true, mode: 'DETAIL', donHang: Object.assign({}, exact, {
+              taiXe: exact.taiXe || 'Đang sắp xếp',
+              giaCuoc: exact.giaCuoc ? fmtMoney(exact.giaCuoc) : 'Liên hệ báo giá'
+            })
+          };
+        }
+        if (!found.length) return { ok: false, thongBao: 'Không tìm thấy đơn nào cho SĐT ' + sdt + ' (thử 0912345678).' };
         return {
-          ok: true, mode: 'LIST', sdt: sdt, thongBao: 'Tìm thấy 2 đơn gần nhất.',
-          danhSach: [
-            { maDon: 'DX-20261231-001', ngayDon: '2026-12-31', gioDon: '18:30', loaiDichVu: 'Sân bay', trangThai: 'Đã xác nhận', xacMinhSdt: 'Chờ xác minh SĐT', diemDonRutGon: '12 Lê Lợi, Quận 1', diemTraRutGon: 'Sân bay Tân Sơn Nhất' },
-            { maDon: 'DX-20261220-004', ngayDon: '2026-12-20', gioDon: '07:00', loaiDichVu: 'Liên tỉnh', trangThai: 'Hoàn thành', xacMinhSdt: 'Đã gọi/Zalo xác minh', diemDonRutGon: 'Quận 7, TP.HCM', diemTraRutGon: 'Vũng Tàu' }
-          ]
+          ok: true, mode: 'LIST', sdt: sdt, thongBao: 'Tìm thấy ' + found.length + ' đơn gần nhất.',
+          danhSach: found.map(function (o) {
+            return { maDon: o.maDon, ngayDon: o.ngayDon, gioDon: o.gioDon, loaiDichVu: o.loaiDichVu, trangThai: o.trangThai, xacMinhSdt: o.xacMinhSdt, diemDonRutGon: o.diemDon, diemTraRutGon: o.diemTra };
+          })
         };
       },
       khachXacNhanDonBangSDT: function (maDon, sdt, action) {
+        var o = mockOrders.find(function (x) { return x.maDon === maDon && x.sdt === sdt; });
+        if (o) {
+          if (action === 'YEU_CAU_HUY') o.trangThai = 'Hủy';
+          else o.xacMinhSdt = 'Khách tự xác nhận SĐT';
+        }
         return { ok: true, thongBao: action === 'YEU_CAU_HUY' ? 'Đã hủy đơn ' + maDon + ' (mô phỏng).' : 'Đã xác minh đơn ' + maDon + ' (mô phỏng).' };
+      },
+      kiemTraDinhDanhTraCuu: function (raw) {
+        var inp = String(raw || '').trim();
+        var sdt = normalizePhone(inp);
+        if (sdt) {
+          if (sdt === '0901234567') {
+            return { ok: true, role: 'ADMIN', sdt: sdt, thongBao: 'Đã nhận diện SĐT quản trị. Vui lòng nhập mật khẩu.' };
+          }
+          var res = MOCK.traCuuDonBangSDT('', sdt);
+          res.role = 'CUSTOMER'; res.sdt = sdt;
+          return res;
+        }
+        var ma = inp.toUpperCase();
+        var ex = mockOrders.find(function (x) { return x.maDon === ma; });
+        if (ex) return { ok: true, role: 'ORDER_NEED_PHONE', maDon: ma, thongBao: 'Tìm thấy đơn ' + ma + '. Nhập SĐT đã đặt để xác minh.' };
+        return { ok: false, thongBao: 'Không tìm thấy mã đơn "' + ma + '" (thử SĐT 0912345678 hoặc Admin 0901234567).' };
+      },
+      layLichAdmin: function (sdtAdmin, mk, ym) {
+        if (normalizePhone(sdtAdmin) !== '0901234567' || String(mk || '').trim() !== '123456') {
+          return { ok: false, authFailed: true, thongBao: 'SĐT quản trị hoặc Mật khẩu không đúng (mẫu: 0901234567 / 123456).' };
+        }
+        var list = mockOrders.filter(function (o) { return o.ngayDon.indexOf(ym) === 0; });
+        var stats = { tongCuoc: 0, choXacNhan: 0, daXacNhan: 0, dangChay: 0, hoanThanh: 0, huy: 0, trungLich: 0, doanhThu: 0, chiPhi: 0, loiNhuan: 0 };
+        list.forEach(function (o) {
+          stats.tongCuoc++;
+          if (o.trangThai === 'Chờ xác nhận') stats.choXacNhan++;
+          else if (o.trangThai === 'Đã xác nhận') stats.daXacNhan++;
+          else if (o.trangThai === 'Đang chạy') stats.dangChay++;
+          else if (o.trangThai === 'Hoàn thành') {
+            stats.hoanThanh++; stats.doanhThu += Number(o.giaCuoc) || 0;
+            stats.chiPhi += Number(o.chiPhi) || 0; stats.loiNhuan += (Number(o.giaCuoc) || 0) - (Number(o.chiPhi) || 0);
+          } else if (o.trangThai === 'Hủy') stats.huy++;
+          if (o.canhBaoTrungLich && o.canhBaoTrungLich !== 'Không') stats.trungLich++;
+        });
+        return { ok: true, thangNam: ym, sdtAdmin: '0901234567', laPinMacDinh: true, sheetUrl: '#', calendarUrl: 'https://calendar.google.com/', stats: stats, danhSach: list };
+      },
+      adminCapNhatDon: function (sdtAdmin, mk, p) {
+        if (normalizePhone(sdtAdmin) !== '0901234567' || String(mk || '').trim() !== '123456') return { ok: false, authFailed: true, thongBao: 'Phiên Admin không hợp lệ.' };
+        var o = mockOrders.find(function (x) { return x.maDon === p.maDon; });
+        if (!o) return { ok: false, thongBao: 'Không tìm thấy đơn.' };
+        o.trangThai = p.trangThai; o.xacMinhSdt = p.xacMinhSdt; o.taiXe = p.taiXe;
+        o.giaCuoc = Number(p.giaCuoc) || 0; o.chiPhi = Number(p.chiPhi) || 0;
+        o.loiNhuan = o.trangThai === 'Hoàn thành' ? (o.giaCuoc - o.chiPhi) : 0;
+        o.ghiChu = p.ghiChu;
+        return { ok: true, thongBao: 'Đã cập nhật đơn ' + p.maDon + ' (mô phỏng).' };
       }
     };
 
@@ -716,7 +1218,10 @@
     // KHỞI TẠO
     // =====================================================================
     document.addEventListener('DOMContentLoaded', function () {
-      if (!HAS_GAS) document.getElementById('previewBanner').classList.remove('hidden');
+      if (!HAS_GAS) {
+        var b = document.getElementById('previewBanner');
+        b.classList.remove('hidden'); b.classList.add('flex');
+      }
 
       renderServiceCards();
       renderNoteChips();
@@ -724,15 +1229,26 @@
       bindInputs();
       applyConfig();
       renderProgress();
-      switchTab('book');
       renderRecentOrder();
+
+      // Khôi phục phiên Admin nếu đã đăng nhập trong tab hiện tại
+      try {
+        var saved = JSON.parse(sessionStorage.getItem(ADMIN_SESSION_KEY) || 'null');
+        if (saved && saved.sdt && saved.password) {
+          state.adminSdt = saved.sdt;
+          state.adminPassword = saved.password;
+        }
+      } catch (e) { }
+
+      var isLookupUrl = /[?&]mode=(admin|lookup)\b/i.test(window.location.search || '');
+      switchTab(isLookupUrl ? 'lookup' : 'book');
 
       api('layCauHinhCongKhai').then(function (cfg) {
         if (cfg) {
           for (var k in cfg) if (cfg.hasOwnProperty(k) && cfg[k] !== undefined && cfg[k] !== null) CFG[k] = cfg[k];
           applyConfig();
         }
-      }).catch(function () { /* dùng cấu hình mặc định */ });
+      }).catch(function () { });
     });
 
     function applyConfig() {
@@ -752,7 +1268,7 @@
     }
 
     function bindInputs() {
-      ['diemDon', 'diemTra', 'hoTen', 'email', 'lkSdt'].forEach(function (id) {
+      ['diemDon', 'diemTra', 'hoTen', 'email', 'lkQuery', 'verifyOrderPhone', 'adminPinInput'].forEach(function (id) {
         document.getElementById(id).addEventListener('input', function () { clearError(id); });
       });
       ['sdt', 'xacNhanSdt'].forEach(function (id) {
@@ -765,22 +1281,89 @@
       document.getElementById('ngayDon').addEventListener('change', function () {
         renderDateChips(); renderTimeChips(); scheduleCheck();
       });
-      document.getElementById('lkMaDon').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitLookup(); });
-      document.getElementById('lkSdt').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitLookup(); });
+      document.getElementById('lkQuery').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitSmartLookup(); });
+      document.getElementById('verifyOrderPhone').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitOrderPhoneVerify(); });
+      document.getElementById('adminPinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') loginAdmin(); });
+
+      // Hỗ trợ cuộn ngang bằng con lăn chuột & kéo chuột trên PC cho các thanh chip
+      ['dateChips', 'timeChips', 'adminFilterChips'].forEach(enableHorizontalScroll_);
+    }
+
+    function scrollStrip(id, delta) {
+      var el = document.getElementById(id);
+      if (el) el.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+
+    function enableHorizontalScroll_(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+
+      // 1. Lăn chuột dọc -> cuộn ngang
+      el.addEventListener('wheel', function (e) {
+        if (el.scrollWidth <= el.clientWidth) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          el.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      // 2. Nhấn giữ chuột kéo ngang
+      var isDown = false, startX = 0, startScroll = 0, dragged = false;
+      el.addEventListener('mousedown', function (e) {
+        isDown = true; dragged = false;
+        startX = e.pageX; startScroll = el.scrollLeft;
+      });
+      window.addEventListener('mousemove', function (e) {
+        if (!isDown) return;
+        var dx = e.pageX - startX;
+        if (Math.abs(dx) > 6) dragged = true;
+        if (dragged) {
+          e.preventDefault();
+          el.scrollLeft = startScroll - dx;
+        }
+      });
+      window.addEventListener('mouseup', function () { isDown = false; });
+      el.addEventListener('click', function (e) {
+        if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+      }, true);
     }
 
     // =====================================================================
-    // TAB
+    // CHUYỂN TAB (2 TAB) & BỐ CỤC ĐỘNG
     // =====================================================================
+    function updateLayoutWidth(wide) {
+      var maxCls = wide ? 'max-w-3xl' : 'max-w-xl';
+      ['heroWrap', 'mainWrap'].forEach(function (id) {
+        var el = document.getElementById(id);
+        el.classList.remove('max-w-xl', 'max-w-3xl');
+        el.classList.add(maxCls);
+      });
+      document.getElementById('heroHeading').classList.toggle('hidden', wide);
+      document.getElementById('heroSub').classList.toggle('hidden', wide);
+      document.getElementById('heroBadges').classList.toggle('hidden', wide);
+    }
+
     function switchTab(tab) {
+      state.tab = tab;
       var isBook = tab === 'book';
       document.getElementById('panelBook').classList.toggle('hidden', !isBook);
       document.getElementById('panelLookup').classList.toggle('hidden', isBook);
+
       var on = 'flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold transition bg-teal-600 text-white shadow-md shadow-teal-600/30';
       var off = 'flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold transition text-slate-500 hover:bg-slate-50';
       document.getElementById('tabBook').className = isBook ? on : off;
       document.getElementById('tabLookup').className = isBook ? off : on;
-      if (!isBook) renderRecentOrder();
+
+      if (isBook) {
+        updateLayoutWidth(false);
+      } else {
+        renderRecentOrder();
+        if (state.adminSdt && state.adminPassword) {
+          showAdminDashboardMode();
+        } else {
+          updateLayoutWidth(false);
+        }
+      }
     }
 
     // =====================================================================
@@ -797,7 +1380,9 @@
         html += '<li class="flex flex-1 flex-col items-center">' +
           '<div class="flex w-full items-center">' +
           '<span class="h-[3px] flex-1 rounded-full ' + (i === 1 ? 'opacity-0' : (i <= state.step ? 'bg-teal-500' : 'bg-slate-200')) + '"></span>' +
-          '<button type="button" ' + (done ? 'onclick="goStep(' + i + ')"' : 'disabled') + ' class="mx-1 flex h-9 w-9 items-center justify-center rounded-full text-sm font-extrabold transition ' + circle + '">' + (done ? '✓' : i) + '</button>' +
+          '<button type="button" ' + (done ? 'onclick="goStep(' + i + ')"' : 'disabled') + ' class="mx-1 flex h-9 w-9 items-center justify-center rounded-full text-sm font-extrabold transition ' + circle + '">' +
+          (done ? mi('check', 'text-[18px]') : i) +
+          '</button>' +
           '<span class="h-[3px] flex-1 rounded-full ' + (i === 3 ? 'opacity-0' : (i < state.step ? 'bg-teal-500' : 'bg-slate-200')) + '"></span>' +
           '</div>' +
           '<span class="mt-1.5 text-[11px] font-bold ' + label + '">' + STEP_LABELS[i - 1] + '</span>' +
@@ -814,7 +1399,8 @@
         if (i === n) { el.classList.remove('fade-in'); void el.offsetWidth; el.classList.add('fade-in'); }
       }
       document.getElementById('btnBack').classList.toggle('hidden', n === 1);
-      setText('btnNextText', n === 3 ? 'Xác nhận đặt xe ✓' : 'Tiếp tục ›');
+      setText('btnNextText', n === 3 ? 'Xác nhận đặt xe' : 'Tiếp tục');
+      document.getElementById('btnNextIcon').textContent = n === 3 ? 'check_circle' : 'chevron_right';
       if (n === 3) renderSummary();
       renderProgress();
       document.getElementById('wizard').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -837,12 +1423,14 @@
       var opts = CFG.loaiDichVuOptions || Object.keys(SERVICES);
       var html = '';
       opts.forEach(function (name) {
-        var s = SERVICES[name] || { icon: '🚗', desc: '' };
+        var s = SERVICES[name] || { icon: 'directions_car', desc: '' };
         var active = state.loaiDichVu === name;
         html += '<button type="button" onclick="selectService(\'' + escAttr(name) + '\')" class="relative flex flex-col items-center rounded-2xl border-2 px-2 py-3.5 text-center transition active:scale-95 ' +
           (active ? 'border-teal-600 bg-teal-50 shadow-md shadow-teal-600/10' : 'border-slate-200 bg-white hover:border-teal-300') + '">' +
-          (active ? '<span class="absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full bg-teal-600 text-[9px] text-white">✓</span>' : '') +
-          '<span class="text-3xl leading-none">' + s.icon + '</span>' +
+          (active ? '<span class="absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full bg-teal-600 text-white">' + mi('check', 'text-[12px]') + '</span>' : '') +
+          '<span class="flex h-11 w-11 items-center justify-center rounded-2xl ' + (active ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600') + '">' +
+          mi(s.icon, 'text-[24px]', active) +
+          '</span>' +
           '<span class="mt-2 text-sm font-bold ' + (active ? 'text-teal-800' : 'text-slate-800') + '">' + esc(name) + '</span>' +
           '<span class="mt-0.5 text-[11px] text-slate-500">' + esc(s.desc) + '</span>' +
           '</button>';
@@ -902,7 +1490,7 @@
       }
       html += '<button type="button" onclick="openDatePicker()" class="flex w-[86px] shrink-0 flex-col items-center justify-center rounded-2xl border-2 border-dashed py-2.5 transition active:scale-95 ' +
         (!inQuick && selected ? 'border-teal-600 bg-teal-600 text-white' : 'border-slate-300 bg-white text-slate-600') + '">' +
-        '<span class="text-lg leading-none">🗓️</span>' +
+        mi('date_range', 'text-[20px]') +
         '<span class="mt-1 text-[11px] font-bold">' + (!inQuick && selected ? fmtDateVN(selected).slice(0, 5) : 'Ngày khác') + '</span>' +
         '</button>';
       document.getElementById('dateChips').innerHTML = html;
@@ -917,7 +1505,7 @@
       var input = document.getElementById('ngayDon');
       try {
         if (typeof input.showPicker === 'function') { input.showPicker(); return; }
-      } catch (e) { /* trình duyệt không hỗ trợ showPicker */ }
+      } catch (e) { }
       input.classList.remove('sr-only');
       input.className = 'field mt-3';
       input.focus();
@@ -931,7 +1519,7 @@
       var slots = ['05:00', '06:00', '07:00', '08:00', '09:00', '11:00', '13:00', '15:00', '17:00', '18:30', '20:00', '22:00'];
       var list = [];
       if (isToday) {
-        list.push({ v: earliest, label: '⚡ Sớm nhất · ' + earliest });
+        list.push({ v: earliest, label: mi('bolt', 'text-[15px]') + '<span>Sớm nhất · ' + earliest + '</span>' });
         slots.forEach(function (s) { if (s > earliest) list.push({ v: s, label: s }); });
       } else {
         slots.forEach(function (s) { list.push({ v: s, label: s }); });
@@ -977,12 +1565,12 @@
           if (!res || !res.ok) { box.classList.add('hidden'); state.scheduleBlocked = false; return; }
           state.scheduleBlocked = !!res.chanDatXe;
           var tone = res.chanDatXe
-            ? ['border-rose-200 bg-rose-50 text-rose-800', '⛔', 'Đã kín lịch']
-            : res.trungLich ? ['border-amber-200 bg-amber-50 text-amber-900', '⚠️', 'Khung giờ khá bận']
-              : ['border-emerald-200 bg-emerald-50 text-emerald-800', '✅', 'Còn xe trống'];
+            ? ['border-rose-200 bg-rose-50 text-rose-800', 'block', 'text-rose-600', 'Đã kín lịch']
+            : res.trungLich ? ['border-amber-200 bg-amber-50 text-amber-900', 'warning', 'text-amber-600', 'Khung giờ khá bận']
+              : ['border-emerald-200 bg-emerald-50 text-emerald-800', 'check_circle', 'text-emerald-600', 'Còn xe trống'];
           box.className = 'fade-in flex items-start gap-3 rounded-2xl border px-4 py-3 ' + tone[0];
-          box.innerHTML = '<span class="text-lg leading-none">' + tone[1] + '</span>' +
-            '<div class="text-xs leading-relaxed"><b class="block text-sm">' + tone[2] + '</b>' + esc(res.thongBao) + '</div>';
+          box.innerHTML = mi(tone[1], 'text-[20px] mt-0.5 ' + tone[2], true) +
+            '<div class="text-xs leading-relaxed"><b class="block text-sm">' + tone[3] + '</b>' + esc(res.thongBao) + '</div>';
         }).catch(function () { box.classList.add('hidden'); state.scheduleBlocked = false; });
       }, 350);
     }
@@ -996,7 +1584,7 @@
       if (!ngay || !gio) { setError('gioDon', 'Vui lòng chọn ngày và giờ đón.'); ok = false; }
       else {
         var start = parseDateTime(ngay, gio);
-        if (!start || start.getTime() < Date.now()) { setError('gioDon', 'Thời gian đón đã qua, vui lòng chọn giờ khác.'); ok = false; }
+        if (!start || start.getTime() < Date.now() - 5 * 60000) { setError('gioDon', 'Thời gian đón đã qua, vui lòng chọn giờ khác.'); ok = false; }
       }
       if (ok && state.scheduleBlocked) {
         toast('Khung giờ này đã kín lịch. Vui lòng chọn giờ khác hoặc gọi ' + CFG.sdtHotline + '.', 'error');
@@ -1007,10 +1595,8 @@
     }
 
     // =====================================================================
-    // BƯỚC 2: HÀNH KHÁCH (SƠ ĐỒ GHẾ)
+    // BƯỚC 2: HÀNH KHÁCH (SƠ ĐỒ GHẾ MATERIAL)
     // =====================================================================
-    var PERSON_SVG = '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v1.5c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V19c0-2.8-3.6-5-8-5Z"/></svg>';
-
     function seatHtml(i) {
       var filled = i <= state.soKhach;
       var locked = i > CFG.soKhachToiDa;
@@ -1018,7 +1604,11 @@
         ? 'border-slate-200 bg-slate-100 text-slate-300'
         : filled ? 'border-teal-600 bg-teal-600 text-white shadow-md shadow-teal-600/30'
           : 'border-dashed border-slate-300 bg-white text-slate-400 hover:border-teal-400';
-      var inner = locked ? '<span class="text-base">🔒</span>' : filled ? PERSON_SVG + '<span class="mt-0.5">Khách ' + i + '</span>' : '<span class="text-lg leading-none">+</span><span>Trống</span>';
+      var inner = locked
+        ? mi('lock', 'text-[18px]')
+        : filled
+          ? mi('person', 'text-[22px]', true) + '<span class="mt-0.5">Khách ' + i + '</span>'
+          : mi('add', 'text-[18px]') + '<span>Trống</span>';
       return '<button type="button" onclick="tapSeat(' + i + ')" class="seat ' + cls + '" aria-label="Ghế hành khách ' + i + '">' + inner + '</button>';
     }
 
@@ -1026,7 +1616,7 @@
       var paxSeats = Math.max(1, CFG.soChoNgoiXe - 1);
       var html = '<div class="windshield"></div><p class="-mt-2 mb-3 text-center text-[9px] font-bold uppercase tracking-widest text-slate-400">Đầu xe</p>';
       html += '<div class="flex justify-between">' +
-        '<div class="seat border-slate-700 bg-slate-700 text-white"><span class="text-lg leading-none">🛞</span><span class="mt-0.5">Tài xế</span></div>' +
+        '<div class="seat border-slate-700 bg-slate-700 text-white">' + mi('airline_seat_recline_normal', 'text-[22px]', true) + '<span class="mt-0.5">Tài xế</span></div>' +
         seatHtml(1) + '</div>';
       var idx = 2;
       while (idx <= paxSeats) {
@@ -1071,8 +1661,8 @@
       document.getElementById('capacityText').innerHTML = state.soKhach + ' khách + 1 tài xế = <b>' + people + '/' + total + '</b> người';
       var hint = document.getElementById('capacityHint');
       if (state.soKhach >= CFG.soKhachToiDa) {
-        hint.className = 'mt-1.5 text-xs font-semibold text-amber-700';
-        hint.textContent = '🚫 Đã đạt sức chứa tối đa theo quy định.';
+        hint.className = 'mt-1.5 flex items-center justify-center gap-1 text-xs font-semibold text-amber-700';
+        hint.innerHTML = mi('info', 'text-[15px]') + '<span>Đã đạt sức chứa tối đa theo quy định.</span>';
       } else {
         hint.className = 'mt-1.5 text-xs text-slate-500';
         hint.textContent = 'Còn trống ' + (CFG.soKhachToiDa - state.soKhach) + ' chỗ cho hành khách.';
@@ -1082,12 +1672,13 @@
 
     function renderNoteChips() {
       document.getElementById('noteChips').innerHTML = NOTE_TAGS.map(function (t, i) {
-        return '<button type="button" id="note-' + i + '" onclick="toggleNote(' + i + ')" class="chip text-xs">' + t + '</button>';
+        return '<button type="button" id="note-' + i + '" onclick="toggleNote(' + i + ')" class="chip text-xs">' +
+          mi(t.icon, 'text-[16px]') + '<span>' + esc(t.text) + '</span></button>';
       }).join('');
     }
 
     function toggleNote(i) {
-      var tag = NOTE_TAGS[i].replace(/^\S+\s/, '');
+      var tag = NOTE_TAGS[i].text;
       var ta = document.getElementById('ghiChu');
       var parts = ta.value.split(/\s*;\s*/).filter(function (p) { return p; });
       var pos = parts.indexOf(tag);
@@ -1107,27 +1698,32 @@
     function livePhoneCheck() {
       var p1raw = val('sdt'), p2raw = val('xacNhanSdt');
       var p1 = normalizePhone(p1raw), p2 = normalizePhone(p2raw);
-      setText('sdtIcon', p1raw ? (p1 ? '✅' : '⚠️') : '');
-      setText('xacNhanSdtIcon', p2raw ? (p1 && p1 === p2 ? '✅' : '⚠️') : '');
+      document.getElementById('sdtIcon').innerHTML = p1raw
+        ? (p1 ? mi('check_circle', 'text-[19px] text-emerald-600', true) : mi('error', 'text-[19px] text-amber-500', true)) : '';
+      document.getElementById('xacNhanSdtIcon').innerHTML = p2raw
+        ? (p1 && p1 === p2 ? mi('check_circle', 'text-[19px] text-emerald-600', true) : mi('error', 'text-[19px] text-amber-500', true)) : '';
     }
 
     function renderSummary() {
       var ngay = val('ngayDon'), gio = val('gioDon');
-      var s = SERVICES[state.loaiDichVu] || { icon: '🚗' };
+      var s = SERVICES[state.loaiDichVu] || { icon: 'directions_car' };
       var child = document.getElementById('coTreEmDuoi10').checked;
       var note = val('ghiChu');
       var sch = state.schedule;
       var schBadge = sch && sch.ok
-        ? (sch.trungLich ? '<span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">⚠️ Giờ bận</span>' : '<span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">✅ Còn xe</span>')
+        ? (sch.trungLich
+          ? '<span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">' + mi('warning', 'text-[14px]', true) + 'Giờ bận</span>'
+          : '<span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">' + mi('check_circle', 'text-[14px]', true) + 'Còn xe</span>')
         : '';
 
       document.getElementById('summaryCard').innerHTML =
         '<div class="overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white">' +
         '<div class="flex items-center justify-between border-b border-slate-100 px-4 py-3">' +
-        '<div class="flex items-center gap-2"><span class="text-2xl">' + s.icon + '</span>' +
+        '<div class="flex items-center gap-2.5">' +
+        '<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-700">' + mi(s.icon, 'text-[20px]', true) + '</span>' +
         '<div><p class="text-sm font-bold text-slate-900">' + esc(state.loaiDichVu) + '</p>' +
         '<p class="text-[11px] text-slate-500">~' + fmtDuration(getDuration()) + '</p></div></div>' +
-        '<button type="button" onclick="goStep(1)" class="text-xs font-bold text-teal-700">Sửa</button>' +
+        '<button type="button" onclick="goStep(1)" class="inline-flex items-center gap-0.5 text-xs font-bold text-teal-700">' + mi('edit', 'text-[15px]') + 'Sửa</button>' +
         '</div>' +
         '<div class="px-4 py-3.5">' +
         '<div class="flex items-center gap-3">' +
@@ -1141,23 +1737,24 @@
         routeRow('rose', 'Trả', val('diemTra')) +
         '</div>' +
         '</div>' +
-        '<div class="mt-3 flex flex-wrap gap-1.5">' + schBadge + '</div>' +
+        (schBadge ? '<div class="mt-3 flex flex-wrap gap-1.5">' + schBadge + '</div>' : '') +
         '</div>' +
         '<div class="flex items-center justify-between border-t border-slate-100 px-4 py-3">' +
         '<div class="flex flex-wrap items-center gap-1.5 text-xs">' +
-        '<span class="rounded-full bg-slate-100 px-2.5 py-1 font-semibold text-slate-700">👥 ' + state.soKhach + ' khách</span>' +
-        (child ? '<span class="rounded-full bg-sky-100 px-2.5 py-1 font-semibold text-sky-800">👶 Cần ghế trẻ em</span>' : '') +
+        '<span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 font-semibold text-slate-700">' + mi('groups', 'text-[15px]') + state.soKhach + ' khách</span>' +
+        (child ? '<span class="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-1 font-semibold text-sky-800">' + mi('child_care', 'text-[15px]') + 'Cần ghế trẻ em</span>' : '') +
         '</div>' +
-        '<button type="button" onclick="goStep(2)" class="text-xs font-bold text-teal-700">Sửa</button>' +
+        '<button type="button" onclick="goStep(2)" class="inline-flex items-center gap-0.5 text-xs font-bold text-teal-700">' + mi('edit', 'text-[15px]') + 'Sửa</button>' +
         '</div>' +
         (note ? '<div class="border-t border-slate-100 px-4 py-3 text-xs text-slate-600"><b class="text-slate-800">Ghi chú:</b> ' + esc(note) + '</div>' : '') +
         '</div>';
     }
 
     function routeRow(color, label, text) {
-      var dot = color === 'emerald' ? 'border-emerald-500' : 'border-rose-500';
-      return '<div class="flex items-start gap-2">' +
-        '<span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full border-[3px] bg-white ' + dot + '"></span>' +
+      var ic = color === 'emerald'
+        ? mi('trip_origin', 'text-[14px] mt-0.5 shrink-0 text-emerald-600', true)
+        : mi('location_on', 'text-[15px] mt-0.5 shrink-0 text-rose-500', true);
+      return '<div class="flex items-start gap-1.5">' + ic +
         '<p class="min-w-0 text-xs leading-snug text-slate-700"><b class="text-slate-400">' + label + ':</b> ' + esc(text) + '</p>' +
         '</div>';
     }
@@ -1212,7 +1809,8 @@
       document.getElementById('btnNext').disabled = on;
       document.getElementById('btnBack').disabled = on;
       document.getElementById('btnNextSpinner').classList.toggle('hidden', !on);
-      setText('btnNextText', on ? 'Đang gửi đơn…' : (state.step === 3 ? 'Xác nhận đặt xe ✓' : 'Tiếp tục ›'));
+      document.getElementById('btnNextIcon').classList.toggle('hidden', on);
+      setText('btnNextText', on ? 'Đang gửi đơn…' : (state.step === 3 ? 'Xác nhận đặt xe' : 'Tiếp tục'));
     }
 
     function showSuccess(res, payload) {
@@ -1220,19 +1818,23 @@
       saveRecent(state.lastOrder);
       setText('okCode', res.maDon);
       setText('okPhone', res.sdt);
-      var s = SERVICES[res.loaiDichVu] || { icon: '🚗' };
+      var s = SERVICES[res.loaiDichVu] || { icon: 'directions_car' };
       document.getElementById('okDetails').innerHTML =
         '<div class="grid grid-cols-2 gap-2.5 text-xs">' +
-        infoTile('🕒', 'Giờ đón', res.gioDon + ' · ' + fmtDateVN(res.ngayDon)) +
+        infoTile('schedule', 'Giờ đón', res.gioDon + ' · ' + fmtDateVN(res.ngayDon)) +
         infoTile(s.icon, 'Dịch vụ', res.loaiDichVu + ' · ' + res.soKhach + ' khách') +
         '</div>' +
         '<div class="mt-2.5 space-y-2 rounded-2xl border border-slate-100 p-3">' +
         routeRow('emerald', 'Đón', res.diemDon) + routeRow('rose', 'Trả', res.diemTra) +
         '</div>' +
-        (payload.email ? '<p class="mt-2.5 text-center text-[11px] text-slate-500">📧 Email xác nhận đã được gửi tới <b>' + esc(payload.email) + '</b></p>' : '');
+        (payload.email ? '<p class="mt-2.5 flex items-center justify-center gap-1 text-[11px] text-slate-500">' + mi('mail', 'text-[15px] text-teal-700') + '<span>Email xác nhận đã gửi tới <b>' + esc(payload.email) + '</b></span></p>' : '');
       var c = document.getElementById('okConflict');
-      if (res.canhBaoTrungLich) { c.textContent = '⚠️ ' + res.canhBaoTrungLich; c.classList.remove('hidden'); }
-      else c.classList.add('hidden');
+      if (res.canhBaoTrungLich) {
+        c.innerHTML = mi('warning', 'text-[17px] text-amber-600 shrink-0', true) + '<span>' + esc(res.canhBaoTrungLich) + '</span>';
+        c.classList.remove('hidden'); c.classList.add('flex');
+      } else {
+        c.classList.add('hidden'); c.classList.remove('flex');
+      }
 
       document.getElementById('wizard').classList.add('hidden');
       document.getElementById('successView').classList.remove('hidden');
@@ -1258,8 +1860,8 @@
       var code = document.getElementById('okCode').textContent;
       var done = function () {
         var b = document.getElementById('copyBtn');
-        b.textContent = '✓ Đã chép';
-        setTimeout(function () { b.textContent = '📋 Sao chép'; }, 1800);
+        b.innerHTML = mi('check', 'text-[16px]') + '<span>Đã chép</span>';
+        setTimeout(function () { b.innerHTML = mi('content_copy', 'text-[16px]') + '<span>Sao chép</span>'; }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).then(done).catch(function () { fallbackCopy(code); done(); });
@@ -1276,14 +1878,17 @@
 
     function openLastOrder() {
       if (!state.lastOrder) return;
-      document.getElementById('lkSdt').value = state.lastOrder.sdt;
-      document.getElementById('lkMaDon').value = state.lastOrder.maDon;
+      // Nếu đang đăng nhập Admin thì chuyển về xem đơn khách mà không xóa phiên Admin
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('lookupEntryCard').classList.remove('hidden');
+      document.getElementById('lkQuery').value = state.lastOrder.maDon;
       switchTab('lookup');
+      updateLayoutWidth(false);
       runLookup(state.lastOrder.maDon, state.lastOrder.sdt);
     }
 
     // =====================================================================
-    // TRA CỨU & XÁC MINH ĐƠN BẰNG SĐT
+    // TRA CỨU THÔNG MINH (SĐT KHÁCH / MÃ ĐƠN / SĐT ADMIN)
     // =====================================================================
     function saveRecent(o) { try { localStorage.setItem(RECENT_KEY, JSON.stringify(o)); } catch (e) { } }
     function loadRecent() { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || 'null'); } catch (e) { return null; } }
@@ -1293,29 +1898,110 @@
       var box = document.getElementById('recentOrder');
       if (!o || !o.maDon) { box.classList.add('hidden'); return; }
       box.innerHTML = '<button type="button" onclick="useRecent()" class="flex w-full items-center gap-3 rounded-2xl border border-teal-200 bg-teal-50/60 p-3 text-left transition hover:bg-teal-50 active:scale-[0.99]">' +
-        '<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-lg shadow-sm">🕘</span>' +
+        '<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-teal-700 shadow-sm">' + mi('history', 'text-[20px]') + '</span>' +
         '<span class="flex-1"><span class="block text-[11px] font-semibold text-teal-700">Đơn gần nhất trên thiết bị này</span>' +
         '<span class="block font-mono text-sm font-bold text-slate-900">' + esc(o.maDon) + '</span></span>' +
-        '<span class="text-xs font-bold text-teal-700">Xem ›</span></button>';
+        '<span class="inline-flex items-center text-xs font-bold text-teal-700">Xem' + mi('chevron_right', 'text-[17px]') + '</span></button>';
       box.classList.remove('hidden');
     }
 
     function useRecent() {
       var o = loadRecent() || state.lastOrder;
       if (!o) return;
-      document.getElementById('lkSdt').value = o.sdt;
-      document.getElementById('lkMaDon').value = o.maDon;
+      document.getElementById('lkQuery').value = o.maDon;
+      document.getElementById('orderPhoneVerifyCard').classList.add('hidden');
+      document.getElementById('adminLoginCard').classList.add('hidden');
       runLookup(o.maDon, o.sdt);
     }
 
-    function submitLookup() {
-      runLookup(val('lkMaDon').toUpperCase(), val('lkSdt'));
+    function resetLookupFlow() {
+      state.pendingOrderCode = '';
+      state.pendingAdminSdt = '';
+      document.getElementById('orderPhoneVerifyCard').classList.add('hidden');
+      document.getElementById('adminLoginCard').classList.add('hidden');
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('lookupEntryCard').classList.remove('hidden');
+      document.getElementById('lkResult').innerHTML = '';
+      document.getElementById('lkQuery').focus();
+      updateLayoutWidth(false);
+    }
+
+    function submitSmartLookup() {
+      var q = val('lkQuery');
+      if (!q) { setError('lkQuery', 'Vui lòng nhập Số điện thoại hoặc Mã đơn.'); return; }
+      clearError('lkQuery');
+      document.getElementById('orderPhoneVerifyCard').classList.add('hidden');
+      document.getElementById('adminLoginCard').classList.add('hidden');
+      var result = document.getElementById('lkResult');
+      result.innerHTML = skeleton();
+      setLookupLoading(true);
+
+      api('kiemTraDinhDanhTraCuu', q).then(function (res) {
+        setLookupLoading(false);
+        if (!res || !res.ok) {
+          result.innerHTML = emptyState((res && res.thongBao) || 'Không tìm thấy thông tin phù hợp.');
+          return;
+        }
+
+        if (res.role === 'ADMIN') {
+          result.innerHTML = '';
+          state.pendingAdminSdt = res.sdt;
+          setText('adminDetectedPhone', res.sdt);
+          document.getElementById('adminPinInput').value = '';
+          clearError('adminPinInput');
+          document.getElementById('adminLoginCard').classList.remove('hidden');
+          document.getElementById('adminPinInput').focus();
+          return;
+        }
+
+        if (res.role === 'ORDER_NEED_PHONE') {
+          result.innerHTML = '';
+          state.pendingOrderCode = res.maDon;
+          setText('pendingOrderCode', res.maDon);
+          document.getElementById('verifyOrderPhone').value = '';
+          clearError('verifyOrderPhone');
+          document.getElementById('orderPhoneVerifyCard').classList.remove('hidden');
+          document.getElementById('verifyOrderPhone').focus();
+          return;
+        }
+
+        // role === 'CUSTOMER'
+        if (res.mode === 'LIST') renderOrderList(res.danhSach, res.sdt, res.thongBao);
+        else if (res.mode === 'DETAIL') { state.currentOrder = res.donHang; renderOrderDetail(res.donHang); }
+        else result.innerHTML = emptyState(res.thongBao || 'Chưa có đơn hàng nào.');
+      }).catch(function (err) {
+        setLookupLoading(false);
+        result.innerHTML = emptyState('Lỗi kiểm tra thông tin: ' + (err && err.message ? err.message : 'vui lòng thử lại.'));
+      });
+    }
+
+    function submitOrderPhoneVerify() {
+      var sdt = normalizePhone(val('verifyOrderPhone'));
+      if (!sdt) { setError('verifyOrderPhone', 'Vui lòng nhập SĐT di động Việt Nam 10 số.'); return; }
+      clearError('verifyOrderPhone');
+      document.getElementById('verifyOrderBtn').disabled = true;
+      document.getElementById('verifyOrderSpinner').classList.remove('hidden');
+
+      api('traCuuDonBangSDT', state.pendingOrderCode, sdt).then(function (res) {
+        document.getElementById('verifyOrderBtn').disabled = false;
+        document.getElementById('verifyOrderSpinner').classList.add('hidden');
+        if (!res || !res.ok) {
+          setError('verifyOrderPhone', (res && res.thongBao) || 'Số điện thoại không khớp với mã đơn.');
+          return;
+        }
+        document.getElementById('orderPhoneVerifyCard').classList.add('hidden');
+        state.currentOrder = res.donHang;
+        renderOrderDetail(res.donHang);
+      }).catch(function (err) {
+        document.getElementById('verifyOrderBtn').disabled = false;
+        document.getElementById('verifyOrderSpinner').classList.add('hidden');
+        toast('Lỗi xác minh: ' + (err && err.message ? err.message : 'vui lòng thử lại.'), 'error');
+      });
     }
 
     function runLookup(maDon, sdtRaw, keepMsg) {
       var sdt = normalizePhone(sdtRaw);
-      if (!sdt) { setError('lkSdt', 'Vui lòng nhập SĐT di động Việt Nam 10 số.'); return; }
-      clearError('lkSdt');
+      if (!sdt) { toast('Số điện thoại không hợp lệ.', 'error'); return; }
       var result = document.getElementById('lkResult');
       if (!keepMsg) result.innerHTML = skeleton();
       setLookupLoading(true);
@@ -1344,37 +2030,39 @@
     }
 
     function emptyState(msg) {
-      return '<div class="card fade-in text-center"><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-2xl">🔍</div>' +
+      return '<div class="card fade-in text-center"><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-400">' + mi('search_off', 'text-[28px]') + '</div>' +
         '<p class="mt-3 text-sm font-semibold text-slate-800">Chưa tìm thấy</p><p class="mt-1 text-xs text-slate-500">' + esc(msg) + '</p></div>';
     }
 
     function renderOrderList(list, sdt, msg) {
       var html = '<p class="px-1 text-xs font-semibold text-slate-500">' + esc(msg) + '</p>';
       list.forEach(function (o) {
-        var s = SERVICES[o.loaiDichVu] || { icon: '🚗' };
+        var s = SERVICES[o.loaiDichVu] || { icon: 'directions_car' };
         html += '<button type="button" onclick="pickOrder(\'' + escAttr(o.maDon) + '\',\'' + escAttr(sdt) + '\')" class="card fade-in block w-full text-left transition hover:border-teal-300 hover:shadow-md active:scale-[0.99]">' +
           '<div class="flex items-center justify-between gap-2">' +
-          '<span class="flex items-center gap-2"><span class="text-xl">' + s.icon + '</span><span class="font-mono text-sm font-extrabold text-slate-900">' + esc(o.maDon) + '</span></span>' +
+          '<span class="flex items-center gap-2">' + mi(s.icon, 'text-[20px] text-teal-700') + '<span class="font-mono text-sm font-extrabold text-slate-900">' + esc(o.maDon) + '</span></span>' +
           statusPill(o.trangThai) +
           '</div>' +
-          '<div class="mt-2.5 flex items-center gap-2 text-xs text-slate-600"><span class="rounded-lg bg-slate-100 px-2 py-1 font-bold text-slate-700">🕒 ' + esc(o.gioDon) + ' · ' + esc(fmtDateVN(o.ngayDon)) + '</span><span>' + esc(o.loaiDichVu) + '</span></div>' +
+          '<div class="mt-2.5 flex items-center gap-2 text-xs text-slate-600"><span class="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 font-bold text-slate-700">' + mi('schedule', 'text-[14px]') + esc(o.gioDon) + ' · ' + esc(fmtDateVN(o.ngayDon)) + '</span><span>' + esc(o.loaiDichVu) + '</span></div>' +
           '<div class="mt-2.5 space-y-1.5">' + routeRow('emerald', 'Đón', o.diemDonRutGon) + routeRow('rose', 'Trả', o.diemTraRutGon) + '</div>' +
-          '<p class="mt-2.5 text-right text-xs font-bold text-teal-700">Xem chi tiết & xác minh ›</p>' +
+          '<p class="mt-2.5 flex items-center justify-end gap-0.5 text-xs font-bold text-teal-700"><span>Xem chi tiết & xác minh</span>' + mi('chevron_right', 'text-[16px]') + '</p>' +
           '</button>';
       });
       document.getElementById('lkResult').innerHTML = html;
     }
 
     function pickOrder(maDon, sdt) {
-      document.getElementById('lkMaDon').value = maDon;
+      document.getElementById('lkQuery').value = maDon;
       runLookup(maDon, sdt);
     }
 
     function renderOrderDetail(d, keepMsg) {
       var verified = d.xacMinhSdt === 'Khách tự xác nhận SĐT' || d.xacMinhSdt === 'Đã gọi/Zalo xác minh';
       var canModify = d.trangThai === 'Chờ xác nhận' || d.trangThai === 'Đã xác nhận';
-      var s = SERVICES[d.loaiDichVu] || { icon: '🚗' };
-      var msgHtml = keepMsg ? '<div class="fade-in rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">' + esc(keepMsg) + '</div>' : '';
+      var s = SERVICES[d.loaiDichVu] || { icon: 'directions_car' };
+      var msgHtml = keepMsg
+        ? '<div class="fade-in flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">' + mi('check_circle', 'text-[19px] text-emerald-600', true) + '<span>' + esc(keepMsg) + '</span></div>'
+        : '';
 
       var html = msgHtml +
         '<div class="card fade-in">' +
@@ -1383,8 +2071,10 @@
         '<p class="font-mono text-lg font-extrabold text-slate-900">' + esc(d.maDon) + '</p></div>' +
         statusPill(d.trangThai) +
         '</div>' +
-        '<div class="mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800') + '">' +
-        (verified ? '✅ SĐT đã xác minh' : '⏳ Chờ xác minh SĐT') + '</div>' +
+        '<div class="mt-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ' + (verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800') + '">' +
+        mi(verified ? 'verified' : 'hourglass_top', 'text-[14px]', true) +
+        '<span>' + (verified ? 'SĐT đã xác minh' : 'Chờ xác minh SĐT') + '</span>' +
+        '</div>' +
         timeline(d.trangThai) +
         '</div>' +
 
@@ -1399,18 +2089,18 @@
         '</div>' +
         '<div class="mt-4 grid grid-cols-2 gap-2.5 text-xs">' +
         infoTile(s.icon, 'Dịch vụ', d.loaiDichVu) +
-        infoTile('👥', 'Hành khách', d.soKhach + ' khách') +
-        infoTile('🧑‍✈️', 'Tài xế', d.taiXe) +
-        infoTile('💰', 'Giá cước', /^\d[\d,.]*$/.test(String(d.giaCuoc)) ? d.giaCuoc + ' ₫' : d.giaCuoc) +
-        (d.gheTreEm === 'Có' ? infoTile('👶', 'Ghế trẻ em', 'Đã yêu cầu') : '') +
-        infoTile('🙋', 'Khách hàng', d.hoTen) +
+        infoTile('groups', 'Hành khách', d.soKhach + ' khách') +
+        infoTile('badge', 'Tài xế', d.taiXe) +
+        infoTile('payments', 'Giá cước', /^\d[\d,.]*$/.test(String(d.giaCuoc)) ? d.giaCuoc + ' ₫' : d.giaCuoc) +
+        (d.gheTreEm === 'Có' ? infoTile('child_care', 'Ghế trẻ em', 'Đã yêu cầu') : '') +
+        infoTile('person', 'Khách hàng', d.hoTen) +
         '</div>' +
         '</div>';
 
       if (canModify) {
         html += '<div class="grid gap-2.5 ' + (verified ? 'grid-cols-1' : 'grid-cols-2') + '">' +
-          (!verified ? '<button type="button" onclick="doAction(\'XAC_NHAN\')" class="btn-primary">✅ Xác nhận đơn</button>' : '') +
-          '<button type="button" onclick="openCancelModal()" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-white px-5 py-3.5 text-[15px] font-bold text-rose-600 transition hover:bg-rose-50 active:scale-[0.98]">Hủy chuyến</button>' +
+          (!verified ? '<button type="button" onclick="doAction(\'XAC_NHAN\')" class="btn-primary">' + mi('verified', 'text-[19px]') + '<span>Xác nhận đơn</span></button>' : '') +
+          '<button type="button" onclick="openCancelModal()" class="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-rose-200 bg-white px-5 py-3.5 text-[15px] font-bold text-rose-600 transition hover:bg-rose-50 active:scale-[0.98]">' + mi('cancel', 'text-[19px]') + '<span>Hủy chuyến</span></button>' +
           '</div>';
       } else {
         html += '<p class="px-1 text-center text-xs text-slate-500">Cần hỗ trợ cho đơn này? Gọi <a class="font-bold text-teal-700" href="tel:' + escAttr(CFG.sdtHotline) + '">' + esc(CFG.sdtHotline) + '</a></p>';
@@ -1420,9 +2110,14 @@
 
     function timeline(status) {
       if (status === 'Hủy') {
-        return '<div class="mt-4 flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-800"><span>✖</span>Đơn này đã bị hủy.</div>';
+        return '<div class="mt-4 flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-800">' + mi('cancel', 'text-[19px] text-rose-600', true) + '<span>Đơn này đã bị hủy.</span></div>';
       }
-      var steps = [['Chờ xác nhận', '📝', 'Đã đặt'], ['Đã xác nhận', '✅', 'Xác nhận'], ['Đang chạy', '🚗', 'Đang chạy'], ['Hoàn thành', '🏁', 'Hoàn thành']];
+      var steps = [
+        ['Chờ xác nhận', 'edit_note', 'Đã đặt'],
+        ['Đã xác nhận', 'check_circle', 'Xác nhận'],
+        ['Đang chạy', 'local_taxi', 'Đang chạy'],
+        ['Hoàn thành', 'flag', 'Hoàn thành']
+      ];
       var cur = 0;
       steps.forEach(function (s, i) { if (s[0] === status) cur = i; });
       var html = '<div class="mt-5 flex items-start">';
@@ -1431,7 +2126,7 @@
         html += '<div class="flex flex-1 flex-col items-center">' +
           '<div class="flex w-full items-center">' +
           '<span class="h-[3px] flex-1 rounded-full ' + (i === 0 ? 'opacity-0' : (i <= cur ? 'bg-teal-500' : 'bg-slate-200')) + '"></span>' +
-          '<span class="flex h-9 w-9 items-center justify-center rounded-full text-base ' + (done ? 'bg-teal-600 shadow-md shadow-teal-600/30' : 'bg-slate-100 grayscale opacity-60') + (i === cur ? ' ring-4 ring-teal-600/20' : '') + '">' + s[1] + '</span>' +
+          '<span class="flex h-9 w-9 items-center justify-center rounded-full ' + (done ? 'bg-teal-600 text-white shadow-md shadow-teal-600/30' : 'bg-slate-100 text-slate-400') + (i === cur ? ' ring-4 ring-teal-600/20' : '') + '">' + mi(s[1], 'text-[18px]', done) + '</span>' +
           '<span class="h-[3px] flex-1 rounded-full ' + (i === steps.length - 1 ? 'opacity-0' : (i < cur ? 'bg-teal-500' : 'bg-slate-200')) + '"></span>' +
           '</div>' +
           '<span class="mt-1.5 text-center text-[10px] font-bold ' + (done ? 'text-teal-800' : 'text-slate-400') + '">' + s[2] + '</span>' +
@@ -1470,8 +2165,427 @@
     }
 
     // =====================================================================
+    // LỊCH TRỰC QUAN DÀNH CHO ADMIN (MỞ QUA SĐT ADMIN + MẬT KHẨU)
+    // =====================================================================
+    function showAdminDashboardMode() {
+      document.getElementById('lookupEntryCard').classList.add('hidden');
+      document.getElementById('orderPhoneVerifyCard').classList.add('hidden');
+      document.getElementById('adminLoginCard').classList.add('hidden');
+      document.getElementById('lkResult').innerHTML = '';
+      document.getElementById('adminDashboard').classList.remove('hidden');
+      updateLayoutWidth(true);
+      if (!state.adminData || state.adminData.thangNam !== state.adminMonth) {
+        loadAdminMonth();
+      } else {
+        renderAdminAll();
+      }
+    }
+
+    function togglePinVisibility() {
+      var input = document.getElementById('adminPinInput');
+      var icon = document.getElementById('pinEyeIcon');
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      icon.textContent = show ? 'visibility_off' : 'visibility';
+    }
+
+    function loginAdmin() {
+      var pw = val('adminPinInput');
+      var sdt = state.pendingAdminSdt || state.adminSdt;
+      if (!sdt) { resetLookupFlow(); return; }
+      if (!pw) { setError('adminPinInput', 'Vui lòng nhập mật khẩu quản trị.'); return; }
+      clearError('adminPinInput');
+      document.getElementById('adminLoginBtn').disabled = true;
+      document.getElementById('adminLoginSpinner').classList.remove('hidden');
+
+      api('layLichAdmin', sdt, pw, state.adminMonth).then(function (res) {
+        document.getElementById('adminLoginBtn').disabled = false;
+        document.getElementById('adminLoginSpinner').classList.add('hidden');
+        if (!res || !res.ok) {
+          setError('adminPinInput', (res && res.thongBao) || 'Mật khẩu không đúng.');
+          return;
+        }
+        state.adminSdt = sdt;
+        state.adminPassword = pw;
+        try { sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ sdt: sdt, password: pw })); } catch (e) { }
+        state.adminData = res;
+        document.getElementById('adminPinInput').value = '';
+        showAdminDashboardMode();
+      }).catch(function (err) {
+        document.getElementById('adminLoginBtn').disabled = false;
+        document.getElementById('adminLoginSpinner').classList.add('hidden');
+        toast('Lỗi kết nối: ' + (err && err.message ? err.message : 'vui lòng thử lại.'), 'error');
+      });
+    }
+
+    function logoutAdmin() {
+      state.adminSdt = '';
+      state.adminPassword = '';
+      state.pendingAdminSdt = '';
+      state.adminData = null;
+      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) { }
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('adminLoginCard').classList.add('hidden');
+      document.getElementById('lookupEntryCard').classList.remove('hidden');
+      document.getElementById('lkQuery').value = '';
+      updateLayoutWidth(false);
+      toast('Đã đăng xuất chế độ quản lý lịch.', 'info');
+    }
+
+    function loadAdminMonth() {
+      if (!state.adminSdt || !state.adminPassword) return;
+      var refIcon = document.getElementById('adminRefreshIcon');
+      if (refIcon) refIcon.classList.add('animate-spin');
+
+      api('layLichAdmin', state.adminSdt, state.adminPassword, state.adminMonth).then(function (res) {
+        if (refIcon) refIcon.classList.remove('animate-spin');
+        if (!res || !res.ok) {
+          if (res && res.authFailed) { logoutAdmin(); toast(res.thongBao, 'error'); return; }
+          toast((res && res.thongBao) || 'Không thể tải lịch Admin.', 'error');
+          return;
+        }
+        state.adminData = res;
+        renderAdminAll();
+      }).catch(function (err) {
+        if (refIcon) refIcon.classList.remove('animate-spin');
+        toast('Lỗi tải lịch: ' + (err && err.message ? err.message : 'vui lòng thử lại.'), 'error');
+      });
+    }
+
+    function shiftAdminMonth(delta) {
+      var p = state.adminMonth.split('-');
+      var d = new Date(+p[0], +p[1] - 1 + delta, 1);
+      state.adminMonth = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+      state.adminSelectedDate = state.adminMonth + '-01';
+      loadAdminMonth();
+    }
+
+    function jumpAdminToday() {
+      var today = ymd(new Date());
+      var ym = today.slice(0, 7);
+      state.adminSelectedDate = today;
+      if (state.adminMonth !== ym) {
+        state.adminMonth = ym;
+        loadAdminMonth();
+      } else {
+        renderAdminAll();
+      }
+    }
+
+    function setAdminView(view) {
+      state.adminView = view;
+      renderAdminAll();
+    }
+
+    function setAdminFilter(f) {
+      state.adminFilter = f;
+      renderAdminAll();
+    }
+
+    function selectAdminDate(dateStr) {
+      state.adminSelectedDate = dateStr;
+      renderAdminCalendar();
+      renderAdminAgenda();
+    }
+
+    function getFilteredAdminOrders() {
+      var all = (state.adminData && state.adminData.danhSach) || [];
+      var f = state.adminFilter;
+      if (f === 'Tất cả') return all;
+      if (f === 'Trùng lịch') return all.filter(function (o) { return o.canhBaoTrungLich && o.canhBaoTrungLich !== 'Không'; });
+      return all.filter(function (o) { return o.trangThai === f; });
+    }
+
+    function renderAdminAll() {
+      var data = state.adminData;
+      if (!data) return;
+
+      var p = state.adminMonth.split('-');
+      setText('adminMonthLabel', 'Tháng ' + Number(p[1]) + ' / ' + p[0]);
+
+      var warn = document.getElementById('adminPinWarn');
+      if (data.laPinMacDinh) { warn.classList.remove('hidden'); warn.classList.add('flex'); }
+      else { warn.classList.add('hidden'); warn.classList.remove('flex'); }
+
+      if (data.sheetUrl && data.sheetUrl !== '#') document.getElementById('adminSheetLink').href = data.sheetUrl;
+      if (data.calendarUrl) document.getElementById('adminCalLink').href = data.calendarUrl;
+
+      // View mode buttons
+      var vOn = 'inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold transition bg-teal-600 text-white';
+      var vOff = 'inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold transition text-slate-500 hover:text-slate-800';
+      document.getElementById('viewBtnCal').className = state.adminView === 'calendar' ? vOn : vOff;
+      document.getElementById('viewBtnList').className = state.adminView === 'list' ? vOn : vOff;
+      document.getElementById('adminCalendarCard').classList.toggle('hidden', state.adminView !== 'calendar');
+
+      renderAdminKpis(data.stats || {});
+      renderAdminFilterChips();
+      if (state.adminView === 'calendar') renderAdminCalendar();
+      renderAdminAgenda();
+    }
+
+    function renderAdminKpis(st) {
+      document.getElementById('adminKpis').innerHTML =
+        kpiCard('directions_car', 'bg-teal-50 text-teal-700', 'Tổng cuốc', String(st.tongCuoc || 0),
+          (st.choXacNhan || 0) + ' chờ • ' + (st.hoanThanh || 0) + ' HT') +
+        kpiCard('payments', 'bg-sky-50 text-sky-700', 'Doanh thu', fmtShortMoney(st.doanhThu || 0),
+          'Chi phí: ' + fmtShortMoney(st.chiPhi || 0)) +
+        kpiCard('trending_up', 'bg-emerald-50 text-emerald-700', 'Lợi nhuận', fmtShortMoney(st.loiNhuan || 0),
+          (st.trungLich ? st.trungLich + ' trùng lịch' : (st.huy || 0) + ' đơn hủy'));
+    }
+
+    function kpiCard(icon, tone, title, value, sub) {
+      return '<div class="card !p-3">' +
+        '<div class="flex items-center justify-between gap-1">' +
+        '<span class="text-[11px] font-semibold text-slate-500">' + esc(title) + '</span>' +
+        '<span class="flex h-7 w-7 items-center justify-center rounded-lg ' + tone + '">' + mi(icon, 'text-[16px]', true) + '</span>' +
+        '</div>' +
+        '<p class="mt-1.5 text-base font-extrabold text-slate-900 sm:text-lg">' + esc(value) + '</p>' +
+        '<p class="mt-0.5 truncate text-[10px] font-medium text-slate-400">' + esc(sub) + '</p>' +
+        '</div>';
+    }
+
+    function renderAdminFilterChips() {
+      var st = (state.adminData && state.adminData.stats) || {};
+      var countMap = {
+        'Tất cả': st.tongCuoc || 0,
+        'Chờ xác nhận': st.choXacNhan || 0,
+        'Đã xác nhận': st.daXacNhan || 0,
+        'Đang chạy': st.dangChay || 0,
+        'Hoàn thành': st.hoanThanh || 0,
+        'Hủy': st.huy || 0,
+        'Trùng lịch': st.trungLich || 0
+      };
+      document.getElementById('adminFilterChips').innerHTML = ADMIN_FILTERS.map(function (f) {
+        var active = state.adminFilter === f;
+        return '<button type="button" onclick="setAdminFilter(\'' + escAttr(f) + '\')" class="chip !px-3 !py-1.5 !text-xs ' + (active ? 'is-active' : '') + '">' +
+          '<span>' + esc(f) + '</span><span class="rounded-full px-1.5 text-[10px] ' + (active ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600') + '">' + countMap[f] + '</span></button>';
+      }).join('');
+    }
+
+    function renderAdminCalendar() {
+      var p = state.adminMonth.split('-');
+      var year = +p[0], month = +p[1] - 1;
+      var firstDay = new Date(year, month, 1);
+      var daysInMonth = new Date(year, month + 1, 0).getDate();
+      // Đổi sang tuần bắt đầu từ Thứ 2 (0 = T2 ... 6 = CN)
+      var startOffset = (firstDay.getDay() + 6) % 7;
+
+      // Gom nhóm đơn theo ngày
+      var byDate = {};
+      getFilteredAdminOrders().forEach(function (o) {
+        if (!byDate[o.ngayDon]) byDate[o.ngayDon] = [];
+        byDate[o.ngayDon].push(o);
+      });
+
+      var todayStr = ymd(new Date());
+      var html = '';
+      for (var blank = 0; blank < startOffset; blank++) {
+        html += '<div class="h-14 rounded-2xl bg-slate-50/50 sm:h-16"></div>';
+      }
+
+      for (var day = 1; day <= daysInMonth; day++) {
+        var dateStr = year + '-' + pad2(month + 1) + '-' + pad2(day);
+        var items = byDate[dateStr] || [];
+        var isToday = dateStr === todayStr;
+        var isSelected = dateStr === state.adminSelectedDate;
+        var hasConflict = items.some(function (x) { return x.canhBaoTrungLich && x.canhBaoTrungLich !== 'Không'; });
+
+        var cellCls = isSelected
+          ? 'border-teal-600 bg-teal-600 text-white shadow-md shadow-teal-600/25'
+          : isToday
+            ? 'border-teal-400 bg-teal-50/70 text-teal-900'
+            : items.length
+              ? 'border-slate-200 bg-white text-slate-900 hover:border-teal-300'
+              : 'border-slate-100 bg-slate-50/60 text-slate-500 hover:border-slate-200';
+
+        // Chấm màu hiển thị tối đa 4 đơn trên ô lịch
+        var dots = '';
+        if (items.length) {
+          dots = '<div class="mt-1 flex items-center justify-center gap-0.5">';
+          items.slice(0, 4).forEach(function (o) {
+            dots += '<span class="h-1.5 w-1.5 rounded-full ' + (isSelected ? 'bg-white/90' : statusDotColor(o.trangThai)) + '"></span>';
+          });
+          if (items.length > 4) dots += '<span class="text-[9px] font-bold ' + (isSelected ? 'text-teal-100' : 'text-slate-400') + '">+</span>';
+          dots += '</div>';
+        }
+
+        html += '<button type="button" onclick="selectAdminDate(\'' + dateStr + '\')" class="relative flex h-14 flex-col items-center justify-start rounded-2xl border p-1.5 transition active:scale-95 sm:h-16 ' + cellCls + '">' +
+          '<span class="text-xs font-bold leading-none sm:text-sm">' + day + '</span>' +
+          (items.length
+            ? '<span class="mt-1 rounded-full px-1.5 text-[10px] font-bold leading-tight ' + (isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700') + '">' + items.length + '</span>'
+            : '') +
+          dots +
+          (hasConflict ? '<span class="absolute right-1 top-1 ' + (isSelected ? 'text-amber-200' : 'text-rose-500') + '">' + mi('warning', 'text-[12px]', true) + '</span>' : '') +
+          '</button>';
+      }
+
+      document.getElementById('adminCalendarGrid').innerHTML = html;
+    }
+
+    function renderAdminAgenda() {
+      var wrap = document.getElementById('adminAgendaWrap');
+      var filtered = getFilteredAdminOrders();
+      var list = state.adminView === 'calendar'
+        ? filtered.filter(function (o) { return o.ngayDon === state.adminSelectedDate; })
+        : filtered;
+
+      var headerText = state.adminView === 'calendar'
+        ? 'Lịch ngày ' + fmtDateVN(state.adminSelectedDate) + ' (' + weekdayFull(state.adminSelectedDate) + ')'
+        : 'Tất cả chuyến tháng ' + state.adminMonth.split('-')[1] + '/' + state.adminMonth.split('-')[0];
+
+      var html = '<div class="flex items-center justify-between px-1">' +
+        '<h3 class="flex items-center gap-1.5 text-sm font-extrabold text-slate-800">' + mi('event_note', 'text-[18px] text-teal-700') + '<span>' + esc(headerText) + '</span></h3>' +
+        '<span class="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-xs font-bold text-slate-700">' + list.length + ' chuyến</span>' +
+        '</div>';
+
+      if (!list.length) {
+        html += '<div class="card text-center !py-8">' +
+          '<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">' + mi('event_available', 'text-[26px]') + '</div>' +
+          '<p class="mt-2 text-sm font-semibold text-slate-700">Chưa có chuyến xe nào</p>' +
+          '<p class="mt-0.5 text-xs text-slate-400">Không có đơn phù hợp với ngày hoặc bộ lọc đang chọn.</p>' +
+          '</div>';
+        wrap.innerHTML = html;
+        return;
+      }
+
+      list.forEach(function (o) {
+        var endTime = addMinutes(o.gioDon, o.thoiLuongPhut || 120);
+        var hasConflict = o.canhBaoTrungLich && o.canhBaoTrungLich !== 'Không';
+        var verified = o.xacMinhSdt === 'Khách tự xác nhận SĐT' || o.xacMinhSdt === 'Đã gọi/Zalo xác minh';
+
+        html += '<article class="card fade-in relative overflow-hidden !p-3.5 sm:!p-4">' +
+          '<span class="absolute bottom-0 left-0 top-0 w-1.5 ' + statusDotColor(o.trangThai) + '"></span>' +
+          '<div class="pl-2">' +
+          '<div class="flex flex-wrap items-start justify-between gap-2">' +
+          '<div class="flex items-center gap-2">' +
+          '<div class="rounded-xl bg-slate-100 px-2.5 py-1.5 text-center">' +
+          '<p class="text-sm font-extrabold leading-none text-slate-900">' + esc(o.gioDon) + '</p>' +
+          '<p class="mt-0.5 text-[10px] font-semibold text-slate-500">→ ' + esc(endTime) + '</p>' +
+          '</div>' +
+          '<div>' +
+          '<div class="flex items-center gap-1.5">' +
+          '<span class="font-mono text-xs font-extrabold text-teal-800">' + esc(o.maDon) + '</span>' +
+          (state.adminView === 'list' ? '<span class="text-[11px] font-semibold text-slate-400">• ' + fmtDateVN(o.ngayDon) + '</span>' : '') +
+          '</div>' +
+          '<p class="text-sm font-bold text-slate-900">' + esc(o.hoTen) + ' <span class="font-normal text-slate-500">(' + esc(o.sdt) + ')</span></p>' +
+          '</div>' +
+          '</div>' +
+          statusPill(o.trangThai) +
+          '</div>' +
+
+          '<div class="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-semibold">' +
+          '<span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 ' + (verified ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800') + '">' +
+          mi(verified ? 'verified' : 'hourglass_top', 'text-[13px]', true) + esc(o.xacMinhSdt) + '</span>' +
+          '<span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-slate-700">' + mi('groups', 'text-[13px]') + o.soKhach + ' khách · ' + esc(o.loaiDichVu) + '</span>' +
+          (o.gheTreEm === 'Có' ? '<span class="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-sky-800">' + mi('child_care', 'text-[13px]') + 'Ghế trẻ em</span>' : '') +
+          (hasConflict ? '<span class="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-rose-700">' + mi('warning', 'text-[13px]', true) + esc(o.canhBaoTrungLich) + '</span>' : '') +
+          '</div>' +
+
+          '<div class="mt-2.5 space-y-1.5 rounded-2xl bg-slate-50/80 p-2.5">' +
+          routeRow('emerald', 'Đón', o.diemDon) +
+          routeRow('rose', 'Trả', o.diemTra) +
+          (o.ghiChu ? '<p class="pt-1 text-[11px] text-slate-500"><b>Ghi chú:</b> ' + esc(o.ghiChu) + '</p>' : '') +
+          '</div>' +
+
+          '<div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5">' +
+          '<div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">' +
+          '<span class="inline-flex items-center gap-1">' + mi('badge', 'text-[15px] text-slate-400') + '<b>' + esc(o.taiXe || 'Chưa gán TX') + '</b></span>' +
+          '<span class="inline-flex items-center gap-1">' + mi('payments', 'text-[15px] text-slate-400') + '<b>' + (o.giaCuoc ? fmtMoney(o.giaCuoc) + ' ₫' : 'Chưa báo giá') + '</b></span>' +
+          (o.trangThai === 'Hoàn thành' ? '<span class="inline-flex items-center gap-1 text-emerald-700 font-bold">' + mi('trending_up', 'text-[15px]') + fmtMoney(o.loiNhuan) + ' ₫</span>' : '') +
+          '</div>' +
+
+          '<div class="flex items-center gap-1.5">' +
+          '<a href="tel:' + escAttr(o.sdt) + '" class="inline-flex items-center gap-1 rounded-xl border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-bold text-teal-800 hover:bg-teal-100">' +
+          mi('call', 'text-[15px]') + '<span>Gọi</span></a>' +
+          '<a href="https://zalo.me/' + escAttr(o.sdt) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-xl border border-sky-200 bg-sky-50 px-2.5 py-1.5 text-xs font-bold text-sky-800 hover:bg-sky-100">' +
+          mi('chat', 'text-[15px]') + '<span>Zalo</span></a>' +
+          '<button type="button" onclick="openAdminEdit(\'' + escAttr(o.maDon) + '\')" class="inline-flex items-center gap-1 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800 active:scale-95">' +
+          mi('edit', 'text-[15px]') + '<span>Cập nhật</span></button>' +
+          '</div>' +
+          '</div>' +
+          '</div>' +
+          '</article>';
+      });
+
+      wrap.innerHTML = html;
+    }
+
+    function openAdminEdit(maDon) {
+      var list = (state.adminData && state.adminData.danhSach) || [];
+      var o = list.find(function (x) { return x.maDon === maDon; });
+      if (!o) return;
+      state.editingOrder = o;
+
+      setText('editModalCode', o.maDon);
+      setText('editModalMeta', o.hoTen + ' (' + o.sdt + ') • ' + o.gioDon + ' ngày ' + fmtDateVN(o.ngayDon) + ' • ' + o.soKhach + ' khách');
+      document.getElementById('edTrangThai').value = o.trangThai || 'Chờ xác nhận';
+      document.getElementById('edXacMinh').value = o.xacMinhSdt || 'Chờ xác minh SĐT';
+      document.getElementById('edTaiXe').value = o.taiXe || '';
+      document.getElementById('edGiaCuoc').value = o.giaCuoc || '';
+      document.getElementById('edChiPhi').value = o.chiPhi || '';
+      document.getElementById('edGhiChu').value = o.ghiChu || '';
+      updateEditProfitPreview();
+
+      var m = document.getElementById('adminEditModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeAdminEdit() {
+      var m = document.getElementById('adminEditModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function updateEditProfitPreview() {
+      var st = document.getElementById('edTrangThai').value;
+      var gia = Number(document.getElementById('edGiaCuoc').value) || 0;
+      var chi = Number(document.getElementById('edChiPhi').value) || 0;
+      var profit = st === 'Hoàn thành' ? (gia - chi) : 0;
+      setText('edProfitPreview', fmtMoney(profit) + ' ₫' + (st !== 'Hoàn thành' ? ' (chưa hoàn thành)' : ''));
+    }
+
+    function saveAdminEdit() {
+      if (!state.editingOrder) return;
+      var payload = {
+        maDon: state.editingOrder.maDon,
+        trangThai: document.getElementById('edTrangThai').value,
+        xacMinhSdt: document.getElementById('edXacMinh').value,
+        taiXe: val('edTaiXe'),
+        giaCuoc: val('edGiaCuoc'),
+        chiPhi: val('edChiPhi'),
+        ghiChu: val('edGhiChu')
+      };
+
+      document.getElementById('edSaveBtn').disabled = true;
+      document.getElementById('edSaveSpinner').classList.remove('hidden');
+
+      api('adminCapNhatDon', state.adminSdt, state.adminPassword, payload).then(function (res) {
+        document.getElementById('edSaveBtn').disabled = false;
+        document.getElementById('edSaveSpinner').classList.add('hidden');
+        if (!res || !res.ok) {
+          toast((res && res.thongBao) || 'Không thể cập nhật đơn.', 'error');
+          return;
+        }
+        closeAdminEdit();
+        toast(res.thongBao, 'success');
+        loadAdminMonth();
+      }).catch(function (err) {
+        document.getElementById('edSaveBtn').disabled = false;
+        document.getElementById('edSaveSpinner').classList.add('hidden');
+        toast('Lỗi cập nhật: ' + (err && err.message ? err.message : 'vui lòng thử lại.'), 'error');
+      });
+    }
+
+    // =====================================================================
     // THÀNH PHẦN GIAO DIỆN DÙNG CHUNG
     // =====================================================================
+    function statusDotColor(status) {
+      if (status === 'Đã xác nhận') return 'bg-sky-500';
+      if (status === 'Đang chạy') return 'bg-indigo-500';
+      if (status === 'Hoàn thành') return 'bg-emerald-500';
+      if (status === 'Hủy') return 'bg-rose-400';
+      return 'bg-amber-400';
+    }
+
     function statusPill(status) {
       var map = {
         'Chờ xác nhận': 'bg-amber-100 text-amber-800',
@@ -1485,7 +2599,7 @@
 
     function infoTile(icon, label, value) {
       return '<div class="flex items-center gap-2.5 rounded-2xl bg-slate-50 p-2.5">' +
-        '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-base shadow-sm">' + icon + '</span>' +
+        '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-teal-700 shadow-sm">' + mi(icon, 'text-[18px]') + '</span>' +
         '<span class="min-w-0"><span class="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">' + esc(label) + '</span>' +
         '<span class="block truncate text-xs font-bold text-slate-800">' + esc(value) + '</span></span></div>';
     }
@@ -1494,8 +2608,9 @@
     function toast(msg, type) {
       var wrap = document.getElementById('toast'), box = document.getElementById('toastBox');
       var tone = type === 'error' ? 'bg-rose-600 text-white' : type === 'success' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white';
-      box.className = 'fade-in mx-auto max-w-md rounded-2xl px-4 py-3 text-sm font-semibold shadow-2xl ' + tone;
-      box.textContent = (type === 'error' ? '⚠️ ' : type === 'success' ? '✅ ' : '') + msg;
+      var ic = type === 'error' ? 'error' : type === 'success' ? 'check_circle' : 'info';
+      box.className = 'fade-in mx-auto flex max-w-md items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold shadow-2xl ' + tone;
+      box.innerHTML = mi(ic, 'text-[20px] shrink-0', true) + '<span>' + esc(msg) + '</span>';
       wrap.classList.remove('hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { wrap.classList.add('hidden'); }, 4000);
@@ -1520,7 +2635,16 @@
     function setText(id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }
     function setAllText(sel, t) { Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) { el.textContent = t; }); }
     function pad2(n) { return n < 10 ? '0' + n : String(n); }
+    function pad3(n) { var s = String(n); while (s.length < 3) s = '0' + s; return s; }
     function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+
+    function fmtMoney(n) { return (Number(n) || 0).toLocaleString('vi-VN'); }
+    function fmtShortMoney(n) {
+      var v = Number(n) || 0;
+      if (Math.abs(v) >= 1000000) return (v / 1000000).toFixed(1).replace(/\.0$/, '') + ' tr';
+      if (Math.abs(v) >= 1000) return Math.round(v / 1000) + 'k';
+      return v + ' ₫';
+    }
 
     function parseDateTime(dateStr, timeStr) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr) || !/^\d{2}:\d{2}$/.test(timeStr)) return null;
@@ -1555,7 +2679,7 @@
       var total = (+t[0]) * 60 + (+t[1]) + min;
       var dayOver = total >= 1440;
       total = total % 1440;
-      return pad2(Math.floor(total / 60)) + ':' + pad2(total % 60) + (dayOver ? ' (hôm sau)' : '');
+      return pad2(Math.floor(total / 60)) + ':' + pad2(total % 60) + (dayOver ? ' (+1d)' : '');
     }
 
     function normalizePhone(raw) {

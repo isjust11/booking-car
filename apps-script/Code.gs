@@ -89,7 +89,9 @@ var DEFAULT_CONFIG_ROWS = [
   ['THOI_LUONG_NOI_DO_PHUT', '90', 'Thời lượng dự kiến chuyến Nội đô (phút)'],
   ['THOI_LUONG_SAN_BAY_PHUT', '120', 'Thời lượng dự kiến chuyến Sân bay (phút)'],
   ['THOI_LUONG_LIEN_TINH_PHUT', '240', 'Thời lượng dự kiến chuyến Liên tỉnh (phút)'],
-  ['MUI_GIO', 'Asia/Ho_Chi_Minh', 'Múi giờ hệ thống']
+  ['MUI_GIO', 'Asia/Ho_Chi_Minh', 'Múi giờ hệ thống'],
+  ['SDT_ADMIN', '0901234567', 'SĐT Admin vào lịch quản lý (có thể nhập nhiều số cách nhau bằng dấu phẩy; để trống sẽ dùng SDT_HOTLINE)'],
+  ['MAT_KHAU_ADMIN', '123456', 'Mật khẩu mở lịch quản lý khi nhập SĐT Admin (NÊN ĐỔI NGAY)']
 ];
 
 // ==================== MENU & KHỞI TẠO HỆ THỐNG ====================
@@ -140,6 +142,9 @@ function setupHeThong() {
     sheetBaoCao = ss.insertSheet(SHEET_BAO_CAO);
   }
   khoiTaoSheetBaoCao_(sheetBaoCao);
+
+  // Tự động cập nhật lại công thức Lợi nhuận cho các dòng đơn hiện có theo đúng Locale
+  capNhatCongThucLoiNhuan();
 
   // Sắp xếp thứ tự tab chuẩn
   ss.setActiveSheet(sheetDon);
@@ -277,6 +282,9 @@ function khoiTaoSheetBaoCao_(sheet) {
   sheet.clearContents();
   sheet.clearFormats();
 
+  // Tự động chọn dấu phân cách tham số công thức theo Locale của bảng tính (';' cho vi_VN, ',' cho en_US)
+  var sep = layDauPhanCachCongThuc_(sheet.getParent());
+
   // --- PHẦN A: KPI TỔNG QUAN ---
   sheet.getRange('A1:C1')
     .setValues([['CHỈ SỐ TỔNG QUAN (TOÀN THỜI GIAN)', 'GIÁ TRỊ', 'GHI CHÚ']])
@@ -286,15 +294,15 @@ function khoiTaoSheetBaoCao_(sheet) {
 
   var kpiRows = [
     ['Tổng số cuốc đã nhận', '=COUNTA(Don_Dat_Xe!A2:A)', 'Tất cả đơn trong Don_Dat_Xe'],
-    ['Cuốc chờ xác nhận', '=COUNTIF(Don_Dat_Xe!M2:M, "Chờ xác nhận")', 'Cần gọi/Zalo xác minh SĐT'],
-    ['Cuốc đã xác nhận / đang chạy', '=COUNTIF(Don_Dat_Xe!M2:M, "Đã xác nhận")+COUNTIF(Don_Dat_Xe!M2:M, "Đang chạy")', 'Chuyến sắp/đang phục vụ'],
-    ['Cuốc hoàn thành', '=COUNTIF(Don_Dat_Xe!M2:M, "Hoàn thành")', 'Tính vào doanh thu thực nhận'],
-    ['Cuốc hủy', '=COUNTIF(Don_Dat_Xe!M2:M, "Hủy")', 'Không tính vào doanh thu'],
-    ['Tỷ lệ hoàn thành', '=IFERROR(B5/B2, 0)', 'Hoàn thành / Tổng cuốc'],
-    ['Tổng doanh thu (Hoàn thành)', '=SUMIF(Don_Dat_Xe!M2:M, "Hoàn thành", Don_Dat_Xe!O2:O)', 'VNĐ'],
-    ['Tổng chi phí (Hoàn thành)', '=SUMIF(Don_Dat_Xe!M2:M, "Hoàn thành", Don_Dat_Xe!P2:P)', 'Sạc/xăng, cầu đường, bến bãi'],
+    ['Cuốc chờ xác nhận', '=COUNTIF(Don_Dat_Xe!M2:M' + sep + ' "Chờ xác nhận")', 'Cần gọi/Zalo xác minh SĐT'],
+    ['Cuốc đã xác nhận / đang chạy', '=COUNTIF(Don_Dat_Xe!M2:M' + sep + ' "Đã xác nhận")+COUNTIF(Don_Dat_Xe!M2:M' + sep + ' "Đang chạy")', 'Chuyến sắp/đang phục vụ'],
+    ['Cuốc hoàn thành', '=COUNTIF(Don_Dat_Xe!M2:M' + sep + ' "Hoàn thành")', 'Tính vào doanh thu thực nhận'],
+    ['Cuốc hủy', '=COUNTIF(Don_Dat_Xe!M2:M' + sep + ' "Hủy")', 'Không tính vào doanh thu'],
+    ['Tỷ lệ hoàn thành', '=IFERROR(B5/B2' + sep + ' 0)', 'Hoàn thành / Tổng cuốc'],
+    ['Tổng doanh thu (Hoàn thành)', '=SUMIF(Don_Dat_Xe!M2:M' + sep + ' "Hoàn thành"' + sep + ' Don_Dat_Xe!O2:O)', 'VNĐ'],
+    ['Tổng chi phí (Hoàn thành)', '=SUMIF(Don_Dat_Xe!M2:M' + sep + ' "Hoàn thành"' + sep + ' Don_Dat_Xe!P2:P)', 'Sạc/xăng, cầu đường, bến bãi'],
     ['Tổng lợi nhuận ròng', '=SUM(Don_Dat_Xe!Q2:Q)', 'Doanh thu - Chi phí'],
-    ['Lợi nhuận TB / cuốc hoàn thành', '=IFERROR(B10/B5, 0)', 'VNĐ / chuyến']
+    ['Lợi nhuận TB / cuốc hoàn thành', '=IFERROR(B10/B5' + sep + ' 0)', 'VNĐ / chuyến']
   ];
   sheet.getRange(2, 1, kpiRows.length, 3).setValues(kpiRows);
   sheet.getRange('B2:B6').setNumberFormat('#,##0');
@@ -323,12 +331,12 @@ function khoiTaoSheetBaoCao_(sheet) {
     var ym = currentYear + '-' + mm;
     monthRows.push([
       ym,
-      '=COUNTIFS(Don_Dat_Xe!$F$2:$F, A' + rowNum + '&"*")',
-      '=COUNTIFS(Don_Dat_Xe!$F$2:$F, A' + rowNum + '&"*", Don_Dat_Xe!$M$2:$M, "Hoàn thành")',
-      '=COUNTIFS(Don_Dat_Xe!$F$2:$F, A' + rowNum + '&"*", Don_Dat_Xe!$M$2:$M, "Hủy")',
-      '=SUMIFS(Don_Dat_Xe!$O$2:$O, Don_Dat_Xe!$F$2:$F, A' + rowNum + '&"*", Don_Dat_Xe!$M$2:$M, "Hoàn thành")',
-      '=SUMIFS(Don_Dat_Xe!$P$2:$P, Don_Dat_Xe!$F$2:$F, A' + rowNum + '&"*", Don_Dat_Xe!$M$2:$M, "Hoàn thành")',
-      '=SUMIFS(Don_Dat_Xe!$Q$2:$Q, Don_Dat_Xe!$F$2:$F, A' + rowNum + '&"*", Don_Dat_Xe!$M$2:$M, "Hoàn thành")'
+      '=COUNTIFS(Don_Dat_Xe!$F$2:$F' + sep + ' A' + rowNum + '&"*")',
+      '=COUNTIFS(Don_Dat_Xe!$F$2:$F' + sep + ' A' + rowNum + '&"*"' + sep + ' Don_Dat_Xe!$M$2:$M' + sep + ' "Hoàn thành")',
+      '=COUNTIFS(Don_Dat_Xe!$F$2:$F' + sep + ' A' + rowNum + '&"*"' + sep + ' Don_Dat_Xe!$M$2:$M' + sep + ' "Hủy")',
+      '=SUMIFS(Don_Dat_Xe!$O$2:$O' + sep + ' Don_Dat_Xe!$F$2:$F' + sep + ' A' + rowNum + '&"*"' + sep + ' Don_Dat_Xe!$M$2:$M' + sep + ' "Hoàn thành")',
+      '=SUMIFS(Don_Dat_Xe!$P$2:$P' + sep + ' Don_Dat_Xe!$F$2:$F' + sep + ' A' + rowNum + '&"*"' + sep + ' Don_Dat_Xe!$M$2:$M' + sep + ' "Hoàn thành")',
+      '=SUMIFS(Don_Dat_Xe!$Q$2:$Q' + sep + ' Don_Dat_Xe!$F$2:$F' + sep + ' A' + rowNum + '&"*"' + sep + ' Don_Dat_Xe!$M$2:$M' + sep + ' "Hoàn thành")'
     ]);
   }
   sheet.getRange(15, 1, 12, 1).setNumberFormat('@');
@@ -360,7 +368,9 @@ function khoiTaoSheetBaoCao_(sheet) {
     .setFontColor('#ffffff');
 
   sheet.getRange('A30').setFormula(
-    '=IFERROR(QUERY(Don_Dat_Xe!A1:Q, "SELECT F, COUNT(A), SUM(O), SUM(P), SUM(Q) WHERE M = \'Hoàn thành\' GROUP BY F ORDER BY F DESC LABEL F \'Ngày đón\', COUNT(A) \'Số cuốc HT\', SUM(O) \'Doanh thu\', SUM(P) \'Chi phí\', SUM(Q) \'Lợi nhuận\'", 1), "Chưa có dữ liệu hoàn thành")'
+    '=IFERROR(QUERY(Don_Dat_Xe!A1:Q' + sep +
+    ' "SELECT F, COUNT(A), SUM(O), SUM(P), SUM(Q) WHERE M = \'Hoàn thành\' GROUP BY F ORDER BY F DESC LABEL F \'Ngày đón\', COUNT(A) \'Số cuốc HT\', SUM(O) \'Doanh thu\', SUM(P) \'Chi phí\', SUM(Q) \'Lợi nhuận\'"' + sep +
+    ' 1)' + sep + ' "Chưa có dữ liệu hoàn thành")'
   );
 
   sheet.setColumnWidth(1, 240);
@@ -424,7 +434,9 @@ function docCauHinh_() {
     THOI_LUONG_NOI_DO_PHUT: 90,
     THOI_LUONG_SAN_BAY_PHUT: 120,
     THOI_LUONG_LIEN_TINH_PHUT: 240,
-    MUI_GIO: 'Asia/Ha_noi'
+    MUI_GIO: 'Asia/Ho_Chi_Minh',
+    SDT_ADMIN: '0901234567',
+    MAT_KHAU_ADMIN: '123456'
   };
 
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -458,7 +470,9 @@ function docCauHinh_() {
     THOI_LUONG_NOI_DO_PHUT: toPositiveInt_(rawMap.THOI_LUONG_NOI_DO_PHUT, defaults.THOI_LUONG_NOI_DO_PHUT),
     THOI_LUONG_SAN_BAY_PHUT: toPositiveInt_(rawMap.THOI_LUONG_SAN_BAY_PHUT, defaults.THOI_LUONG_SAN_BAY_PHUT),
     THOI_LUONG_LIEN_TINH_PHUT: toPositiveInt_(rawMap.THOI_LUONG_LIEN_TINH_PHUT, defaults.THOI_LUONG_LIEN_TINH_PHUT),
-    MUI_GIO: rawMap.MUI_GIO || defaults.MUI_GIO
+    MUI_GIO: chuanHoaMuiGio_(rawMap.MUI_GIO || defaults.MUI_GIO),
+    SDT_ADMIN: rawMap.SDT_ADMIN || rawMap.SDT_HOTLINE || defaults.SDT_ADMIN,
+    MAT_KHAU_ADMIN: rawMap.MAT_KHAU_ADMIN || rawMap.MA_PIN_ADMIN || defaults.MAT_KHAU_ADMIN
   };
 }
 
@@ -803,7 +817,7 @@ function xuLyDatXe(formData) {
 
     sheet.getRange(newRow, 1, 1, rowData.length).setValues([rowData]);
     sheet.getRange(newRow, COL.GIA_CUOC, 1, 3).setNumberFormat('#,##0');
-    sheet.getRange(newRow, COL.LOI_NHUAN).setFormula('=IF(M' + newRow + '="Hoàn thành", O' + newRow + '-P' + newRow + ', 0)');
+    sheet.getRange(newRow, COL.LOI_NHUAN).setFormula(taoCongThucLoiNhuan_(newRow, layDauPhanCachCongThuc_(ss)));
 
     // 8. Gửi email thông báo cho Admin và Email xác nhận cho khách
     var orderPayload = {
@@ -1153,7 +1167,7 @@ function xuLyKhiSuaSheet(e) {
 
     // Đảm bảo công thức Lợi nhuận luôn đúng
     if (col === COL.TRANG_THAI || col === COL.GIA_CUOC || col === COL.CHI_PHI) {
-      sheet.getRange(row, COL.LOI_NHUAN).setFormula('=IF(M' + row + '="Hoàn thành", O' + row + '-P' + row + ', 0)');
+      sheet.getRange(row, COL.LOI_NHUAN).setFormula(taoCongThucLoiNhuan_(row, layDauPhanCachCongThuc_(sheet.getParent())));
     }
 
     // Đồng bộ Google Calendar theo thay đổi
@@ -1488,6 +1502,295 @@ function guiEmailCapNhatAdmin_(subject, message, sheetUrl, cfg) {
   }
 }
 
+// ==================== PHÂN LUỒNG TRA CỨU THÔNG MINH & LỊCH ADMIN ====================
+
+/**
+ * Kiểm tra SĐT đã chuẩn hóa có thuộc danh sách SDT_ADMIN hay không.
+ */
+function laSdtAdmin_(sdtChuan, cfg) {
+  if (!sdtChuan) return false;
+  var rawList = String(cfg.SDT_ADMIN || cfg.SDT_HOTLINE || '').split(/[,;\s]+/);
+  for (var i = 0; i < rawList.length; i++) {
+    var item = chuanHoaSDT(rawList[i]);
+    if (item && item === sdtChuan) return true;
+  }
+  return false;
+}
+
+/**
+ * Nhận diện ô nhập duy nhất (Mã đơn hoặc Số điện thoại):
+ * - Nếu là SĐT Admin -> trả role='ADMIN' để giao diện yêu cầu nhập mật khẩu mở lịch.
+ * - Nếu là SĐT khách -> trả thẳng danh sách đơn của khách để quản lý.
+ * - Nếu là Mã đơn -> kiểm tra tồn tại và yêu cầu xác minh bằng SĐT đã đặt.
+ */
+function kiemTraDinhDanhTraCuu(giaTriNhap) {
+  try {
+    var input = String(giaTriNhap || '').trim();
+    if (!input) {
+      return { ok: false, thongBao: 'Vui lòng nhập Số điện thoại hoặc Mã đơn.' };
+    }
+
+    var cfg = docCauHinh_();
+    var sdt = chuanHoaSDT(input);
+
+    // 1. Người dùng nhập Số điện thoại
+    if (sdt) {
+      if (laSdtAdmin_(sdt, cfg)) {
+        return {
+          ok: true,
+          role: 'ADMIN',
+          sdt: sdt,
+          thongBao: 'Đã nhận diện SĐT quản trị (' + sdt + '). Vui lòng nhập mật khẩu để mở lịch điều phối.'
+        };
+      }
+      var resKhach = traCuuDonBangSDT('', sdt);
+      resKhach.role = 'CUSTOMER';
+      resKhach.sdt = sdt;
+      return resKhach;
+    }
+
+    // 2. Người dùng nhập Mã đơn (VD: DX-20261231-001)
+    var maDon = input.toUpperCase();
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(SHEET_DON_DAT_XE);
+    if (!sheet || sheet.getLastRow() < 2) {
+      return { ok: false, thongBao: 'Chưa có đơn hàng nào trong hệ thống.' };
+    }
+
+    var codes = sheet.getRange(2, COL.MA_DON, sheet.getLastRow() - 1, 1).getDisplayValues();
+    for (var i = codes.length - 1; i >= 0; i--) {
+      if (String(codes[i][0] || '').trim().toUpperCase() === maDon) {
+        return {
+          ok: true,
+          role: 'ORDER_NEED_PHONE',
+          maDon: maDon,
+          thongBao: 'Tìm thấy đơn ' + maDon + '. Vui lòng nhập Số điện thoại đã đặt để xác minh chính chủ.'
+        };
+      }
+    }
+
+    return {
+      ok: false,
+      thongBao: 'Không tìm thấy mã đơn "' + maDon + '" và cũng chưa đúng định dạng SĐT Việt Nam (10 số). Vui lòng kiểm tra lại.'
+    };
+  } catch (err) {
+    Logger.log('kiemTraDinhDanhTraCuu error: ' + err.message);
+    return { ok: false, thongBao: 'Lỗi khi kiểm tra thông tin: ' + err.message };
+  }
+}
+
+/**
+ * Xác thực SĐT Admin + Mật khẩu và trả toàn bộ lịch chạy + KPI trong tháng (thangNam: 'YYYY-MM').
+ */
+function layLichAdmin(sdtAdmin, matKhau, thangNam) {
+  try {
+    var cfg = docCauHinh_();
+    var sdtChuan = chuanHoaSDT(sdtAdmin);
+    var mkNhap = String(matKhau || '').trim();
+    var mkHeThong = String(cfg.MAT_KHAU_ADMIN || '').trim();
+
+    if (!laSdtAdmin_(sdtChuan, cfg) || !mkHeThong || mkNhap !== mkHeThong) {
+      return {
+        ok: false,
+        authFailed: true,
+        thongBao: 'SĐT quản trị hoặc Mật khẩu không đúng. Vui lòng kiểm tra ô SDT_ADMIN và MAT_KHAU_ADMIN trong tab Cau_Hinh.'
+      };
+    }
+
+    var tz = cfg.MUI_GIO || 'Asia/Ho_Chi_Minh';
+    var ym = /^\d{4}-\d{2}$/.test(String(thangNam || '').trim())
+      ? String(thangNam).trim()
+      : Utilities.formatDate(new Date(), tz, 'yyyy-MM');
+
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(SHEET_DON_DAT_XE);
+
+    var stats = {
+      tongCuoc: 0,
+      choXacNhan: 0,
+      daXacNhan: 0,
+      dangChay: 0,
+      hoanThanh: 0,
+      huy: 0,
+      trungLich: 0,
+      doanhThu: 0,
+      chiPhi: 0,
+      loiNhuan: 0
+    };
+    var danhSach = [];
+
+    if (sheet && sheet.getLastRow() >= 2) {
+      var rawValues = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS_DON_DAT_XE.length).getValues();
+      var displayValues = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS_DON_DAT_XE.length).getDisplayValues();
+
+      for (var i = 0; i < displayValues.length; i++) {
+        var d = displayValues[i];
+        var r = rawValues[i];
+        var maDon = String(d[COL.MA_DON - 1] || '').trim();
+        var ngayDon = String(d[COL.NGAY_DON - 1] || '').trim();
+        if (!maDon || ngayDon.indexOf(ym) !== 0) continue;
+
+        var trangThai = String(d[COL.TRANG_THAI - 1] || 'Chờ xác nhận').trim();
+        var giaCuoc = Number(r[COL.GIA_CUOC - 1]) || 0;
+        var chiPhi = Number(r[COL.CHI_PHI - 1]) || 0;
+        var loiNhuan = trangThai === 'Hoàn thành' ? (giaCuoc - chiPhi) : 0;
+        var canhBao = String(d[COL.CANH_BAO_TRUNG_LICH - 1] || 'Không').trim();
+        var loaiDichVu = String(d[COL.LOAI_DICH_VU - 1] || 'Nội đô').trim();
+
+        stats.tongCuoc++;
+        if (trangThai === 'Chờ xác nhận') stats.choXacNhan++;
+        else if (trangThai === 'Đã xác nhận') stats.daXacNhan++;
+        else if (trangThai === 'Đang chạy') stats.dangChay++;
+        else if (trangThai === 'Hoàn thành') {
+          stats.hoanThanh++;
+          stats.doanhThu += giaCuoc;
+          stats.chiPhi += chiPhi;
+          stats.loiNhuan += loiNhuan;
+        } else if (trangThai === 'Hủy') stats.huy++;
+
+        if (canhBao && canhBao !== 'Không') stats.trungLich++;
+
+        danhSach.push({
+          maDon: maDon,
+          thoiGianDat: d[COL.THOI_GIAN_DAT - 1],
+          hoTen: d[COL.HO_TEN - 1],
+          sdt: chuanHoaSDT(d[COL.SDT - 1]) || d[COL.SDT - 1],
+          email: d[COL.EMAIL - 1],
+          ngayDon: ngayDon,
+          gioDon: d[COL.GIO_DON - 1],
+          thoiLuongPhut: layThoiLuongPhut_(loaiDichVu, cfg),
+          diemDon: d[COL.DIEM_DON - 1],
+          diemTra: d[COL.DIEM_TRA - 1],
+          loaiDichVu: loaiDichVu,
+          soKhach: Number(r[COL.SO_KHACH - 1]) || 1,
+          ghiChu: d[COL.GHI_CHU - 1],
+          trangThai: trangThai,
+          taiXe: d[COL.TAI_XE - 1],
+          giaCuoc: giaCuoc,
+          chiPhi: chiPhi,
+          loiNhuan: loiNhuan,
+          xacMinhSdt: d[COL.XAC_MINH_SDT - 1] || 'Chờ xác minh SĐT',
+          gheTreEm: d[COL.GHE_TRE_EM - 1] || 'Không',
+          canhBaoTrungLich: canhBao
+        });
+      }
+    }
+
+    // Sắp xếp tăng dần theo Ngày đón + Giờ đón
+    danhSach.sort(function (a, b) {
+      var ka = a.ngayDon + ' ' + a.gioDon;
+      var kb = b.ngayDon + ' ' + b.gioDon;
+      return ka < kb ? -1 : ka > kb ? 1 : 0;
+    });
+
+    return {
+      ok: true,
+      thangNam: ym,
+      sdtAdmin: sdtChuan,
+      laPinMacDinh: mkHeThong === '123456',
+      sheetUrl: ss.getUrl(),
+      calendarUrl: 'https://calendar.google.com/',
+      stats: stats,
+      danhSach: danhSach
+    };
+  } catch (err) {
+    Logger.log('layLichAdmin error: ' + err.message);
+    return { ok: false, thongBao: 'Lỗi khi tải lịch Admin: ' + err.message };
+  }
+}
+
+/**
+ * Admin cập nhật nhanh trạng thái, xác minh SĐT, tài xế, giá cước, chi phí ngay từ giao diện lịch
+ * và tự động đồng bộ Google Calendar + gửi email khách khi xác nhận.
+ */
+function adminCapNhatDon(sdtAdmin, matKhau, payload) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) {
+    return { ok: false, thongBao: 'Hệ thống đang bận, vui lòng thử lại sau vài giây.' };
+  }
+
+  try {
+    var cfg = docCauHinh_();
+    var sdtChuan = chuanHoaSDT(sdtAdmin);
+    var mkHeThong = String(cfg.MAT_KHAU_ADMIN || '').trim();
+    if (!laSdtAdmin_(sdtChuan, cfg) || !mkHeThong || String(matKhau || '').trim() !== mkHeThong) {
+      return { ok: false, authFailed: true, thongBao: 'Phiên đăng nhập Admin không hợp lệ.' };
+    }
+    if (!payload || !payload.maDon) {
+      return { ok: false, thongBao: 'Thiếu mã đơn cần cập nhật.' };
+    }
+
+    var maDon = String(payload.maDon).trim().toUpperCase();
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(SHEET_DON_DAT_XE);
+    if (!sheet || sheet.getLastRow() < 2) {
+      return { ok: false, thongBao: 'Không tìm thấy bảng dữ liệu đơn hàng.' };
+    }
+
+    var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, HEADERS_DON_DAT_XE.length).getDisplayValues();
+    var targetRow = -1;
+    var oldStatus = '';
+    for (var i = rows.length - 1; i >= 0; i--) {
+      if (String(rows[i][COL.MA_DON - 1] || '').trim().toUpperCase() === maDon) {
+        targetRow = i + 2;
+        oldStatus = String(rows[i][COL.TRANG_THAI - 1] || '').trim();
+        break;
+      }
+    }
+    if (targetRow === -1) {
+      return { ok: false, thongBao: 'Không tìm thấy đơn ' + maDon + '.' };
+    }
+
+    var trangThai = TRANG_THAI_LIST.indexOf(payload.trangThai) !== -1 ? payload.trangThai : oldStatus;
+    var xacMinhSdt = XAC_MINH_SDT_LIST.indexOf(payload.xacMinhSdt) !== -1
+      ? payload.xacMinhSdt
+      : rows[targetRow - 2][COL.XAC_MINH_SDT - 1];
+    var taiXe = String(payload.taiXe !== undefined ? payload.taiXe : rows[targetRow - 2][COL.TAI_XE - 1]).trim();
+    var giaCuoc = payload.giaCuoc === '' || payload.giaCuoc === null || payload.giaCuoc === undefined
+      ? '' : (Number(payload.giaCuoc) || 0);
+    var chiPhi = payload.chiPhi === '' || payload.chiPhi === null || payload.chiPhi === undefined
+      ? '' : (Number(payload.chiPhi) || 0);
+
+    sheet.getRange(targetRow, COL.TRANG_THAI).setValue(trangThai);
+    sheet.getRange(targetRow, COL.TAI_XE).setValue(taiXe);
+    sheet.getRange(targetRow, COL.GIA_CUOC).setValue(giaCuoc).setNumberFormat('#,##0');
+    sheet.getRange(targetRow, COL.CHI_PHI).setValue(chiPhi).setNumberFormat('#,##0');
+    sheet.getRange(targetRow, COL.LOI_NHUAN).setFormula(taoCongThucLoiNhuan_(targetRow, layDauPhanCachCongThuc_(ss)));
+    sheet.getRange(targetRow, COL.XAC_MINH_SDT).setValue(xacMinhSdt);
+
+    if (payload.ghiChu !== undefined) {
+      sheet.getRange(targetRow, COL.GHI_CHU).setValue(String(payload.ghiChu || '').trim());
+    }
+
+    // Đồng bộ Google Calendar
+    var updatedValues = sheet.getRange(targetRow, 1, 1, HEADERS_DON_DAT_XE.length).getDisplayValues()[0];
+    if (trangThai === 'Hủy') {
+      var evId = String(updatedValues[COL.CALENDAR_EVENT_ID - 1] || '').trim();
+      if (evId) xoaSuKienCalendar_(evId, cfg);
+    } else {
+      capNhatSuKienCalendarTheoDong_(sheet, targetRow, updatedValues, cfg);
+    }
+
+    // Gửi email xác nhận cho khách nếu vừa chuyển sang "Đã xác nhận"
+    if (trangThai === 'Đã xác nhận' && oldStatus !== 'Đã xác nhận') {
+      var emailKhach = String(updatedValues[COL.EMAIL - 1] || '').trim();
+      if (emailKhach) {
+        guiEmailDaXacNhanChuyen_(updatedValues, cfg);
+      }
+    }
+
+    return {
+      ok: true,
+      thongBao: 'Đã cập nhật đơn ' + maDon + ' (' + trangThai + ') và đồng bộ lịch!'
+    };
+  } catch (err) {
+    Logger.log('adminCapNhatDon error: ' + err.message);
+    return { ok: false, thongBao: 'Lỗi khi cập nhật đơn: ' + err.message };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 // ==================== CÔNG CỤ DOANH THU & QUẢN TRỊ TRÊN SHEET ====================
 
 /**
@@ -1562,12 +1865,31 @@ function capNhatCongThucLoiNhuan() {
   var sheet = ss.getSheetByName(SHEET_DON_DAT_XE);
   if (!sheet || sheet.getLastRow() < 2) return;
 
+  var sep = layDauPhanCachCongThuc_(ss);
   var lastRow = sheet.getLastRow();
   var formulas = [];
   for (var r = 2; r <= lastRow; r++) {
-    formulas.push(['=IF(M' + r + '="Hoàn thành", O' + r + '-P' + r + ', 0)']);
+    formulas.push([taoCongThucLoiNhuan_(r, sep)]);
   }
   sheet.getRange(2, COL.LOI_NHUAN, formulas.length, 1).setFormulas(formulas);
+}
+
+/**
+ * Xác định dấu phân cách tham số trong công thức theo Locale của bảng tính Google Sheets:
+ * - Locale Việt Nam (vi_VN) và các vùng dùng dấu phẩy thập phân -> dùng ';'
+ * - Locale tiếng Anh / Mỹ (en_US, en_GB...) -> dùng ','
+ */
+function layDauPhanCachCongThuc_(ss) {
+  var locale = String((ss && ss.getSpreadsheetLocale()) || 'en_US').toLowerCase();
+  var commaLocales = ['en_', 'ja_', 'ko_', 'zh_', 'th_', 'ms_', 'hi_', 'he_', 'ar_'];
+  for (var i = 0; i < commaLocales.length; i++) {
+    if (locale.indexOf(commaLocales[i]) === 0) return ',';
+  }
+  return ';';
+}
+
+function taoCongThucLoiNhuan_(rowNum, sep) {
+  return '=IF(M' + rowNum + '="Hoàn thành"' + sep + ' O' + rowNum + '-P' + rowNum + sep + ' 0)';
 }
 
 /**
@@ -1653,6 +1975,17 @@ function rutGonDiaChi_(text) {
 function toPositiveInt_(value, fallback) {
   var n = parseInt(value, 10);
   return (!isNaN(n) && n > 0) ? n : fallback;
+}
+
+/**
+ * Chuẩn hóa mã múi giờ IANA (tránh lỗi gõ Asia/Ha_noi bị rơi về GMT+0).
+ */
+function chuanHoaMuiGio_(tz) {
+  var s = String(tz || '').trim();
+  if (!s || /ha[_\s-]?noi|vietnam|gmt\s*\+?\s*0?7/i.test(s)) {
+    return 'Asia/Ho_Chi_Minh';
+  }
+  return s;
 }
 
 function escapeHtml_(str) {
